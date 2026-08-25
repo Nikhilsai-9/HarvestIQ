@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AuthProvider } from "@/context/AuthContext";
-import { LanguageProvider } from "@/context/LanguageContext";
 import GlobalChatbot from "@/components/GlobalChatbot";
 import "./globals.css";
 
@@ -22,12 +21,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased bg-slate-50 text-slate-900 min-h-screen">
-        <LanguageProvider>
-          <AuthProvider>
-            {children}
-            <GlobalChatbot />
-          </AuthProvider>
-        </LanguageProvider>
+        <AuthProvider>
+          {children}
+          <GlobalChatbot />
+        </AuthProvider>
       </body>
     </html>
   );

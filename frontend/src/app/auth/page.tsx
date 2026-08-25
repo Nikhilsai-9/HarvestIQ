@@ -4,9 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
-import { useLanguage } from "@/context/LanguageContext";
 import HarvestIQLogo from "@/components/HarvestIQLogo";
-import LocationModal from "@/components/LocationModal";
 import {
   AlertCircle,
   CheckCircle2,
@@ -14,12 +12,10 @@ import {
   ShieldCheck,
   Sprout,
   TrendingUp,
-  Globe,
 } from "lucide-react";
 
 export default function AuthPage() {
   const { user, loading, signInWithGoogle, signInWithEmail, signUpWithEmail, sendPasswordReset } = useAuth();
-  const { language, setLanguage, languages, t } = useLanguage();
   const router = useRouter();
 
   const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
@@ -31,17 +27,10 @@ export default function AuthPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showLocationModal, setShowLocationModal] = useState(false);
 
   useEffect(() => {
     if (user && !loading) {
-      // Check if farm location is already set
-      const savedLoc = localStorage.getItem("harvestiq_farm_location");
-      if (!savedLoc) {
-        setShowLocationModal(true);
-      } else {
-        router.push("/dashboard");
-      }
+      router.push("/dashboard");
     }
   }, [user, loading, router]);
 
@@ -71,12 +60,7 @@ export default function AuthPage() {
       setIsSubmitting(true);
       try {
         await signUpWithEmail(name, email, password);
-        const savedLoc = localStorage.getItem("harvestiq_farm_location");
-        if (!savedLoc) {
-          setShowLocationModal(true);
-        } else {
-          router.push("/dashboard");
-        }
+        router.push("/dashboard");
       } catch (err: any) {
         setErrorMsg(err.message || "Failed to create account.");
       } finally {
@@ -95,12 +79,7 @@ export default function AuthPage() {
       setIsSubmitting(true);
       try {
         await signInWithEmail(email, password);
-        const savedLoc = localStorage.getItem("harvestiq_farm_location");
-        if (!savedLoc) {
-          setShowLocationModal(true);
-        } else {
-          router.push("/dashboard");
-        }
+        router.push("/dashboard");
       } catch (err: any) {
         setErrorMsg(err.message || "Incorrect email or password.");
       } finally {
@@ -127,32 +106,14 @@ export default function AuthPage() {
     setErrorMsg(null);
     try {
       await signInWithGoogle();
-      const savedLoc = localStorage.getItem("harvestiq_farm_location");
-      if (!savedLoc) {
-        setShowLocationModal(true);
-      } else {
-        router.push("/dashboard");
-      }
+      router.push("/dashboard");
     } catch (err: any) {
       setErrorMsg(err.message || "Failed to sign in with Google.");
     }
   };
 
-  const handleLocationCompleted = () => {
-    setShowLocationModal(false);
-    router.push("/dashboard");
-  };
-
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50 font-sans">
-      {/* Location Modal if new user or missing location */}
-      <LocationModal
-        isOpen={showLocationModal}
-        onClose={() => handleLocationCompleted()}
-        onLocationSet={() => handleLocationCompleted()}
-        isMandatory={false}
-      />
-
       {/* LEFT 48%: Agricultural Visual & Brand Identity */}
       <div className="hidden lg:flex lg:w-[48%] relative bg-[#0b2416] p-12 flex-col justify-between overflow-hidden">
         {/* Background Overlay */}
@@ -181,7 +142,7 @@ export default function AuthPage() {
           </h2>
 
           <p className="text-emerald-100/90 text-sm leading-relaxed">
-            HarvestIQ helps farmers understand risk, compare candidate strategies, optimize water and fertilizer, and plan each season with confidence across all 36 Indian States and Union Territories.
+            HarvestIQ helps farmers understand risk, compare candidate strategies, optimize water and fertilizer, and plan each season with confidence.
           </p>
 
           <div className="grid grid-cols-2 gap-4 pt-4 border-t border-emerald-800/60 text-xs">
@@ -204,53 +165,34 @@ export default function AuthPage() {
 
       {/* RIGHT 52%: Authentication Interface */}
       <div className="flex-1 flex flex-col justify-center py-12 px-6 sm:px-12 lg:px-16 xl:px-24">
-        <div className="w-full max-w-md mx-auto space-y-6">
-          {/* Top Bar with Logo & Language Selector */}
-          <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-            <HarvestIQLogo size="md" href="/" />
-
-            {/* Language Selector */}
-            <div className="flex items-center gap-1.5 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 shadow-2xs">
-              <Globe className="w-3.5 h-3.5 text-emerald-700" />
-              <select
-                value={language}
-                onChange={(e) => setLanguage(e.target.value as any)}
-                className="bg-transparent text-slate-800 text-xs font-bold focus:outline-none cursor-pointer"
-                aria-label="Select Language"
-              >
-                {languages.map((l) => (
-                  <option key={l.code} value={l.code}>
-                    {l.nativeName} ({l.name})
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
+        <div className="w-full max-w-md mx-auto space-y-8">
           {/* Header */}
           <div>
+            <div className="lg:hidden mb-6">
+              <HarvestIQLogo size="md" href="/" />
+            </div>
             <h1 className="font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
-              {mode === "signin" && t("auth_welcome_back", "Welcome to HarvestIQ")}
-              {mode === "signup" && t("auth_signup_title", "Create Farmer Account")}
-              {mode === "forgot" && t("auth_forgot_title", "Reset Password")}
+              {mode === "signin" && "Welcome back"}
+              {mode === "signup" && "Create your account"}
+              {mode === "forgot" && "Reset your password"}
             </h1>
-            <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
-              {mode === "signin" && t("auth_subtitle", "Sign in to continue to your farm intelligence dashboard.")}
-              {mode === "signup" && t("auth_signup_subtitle", "Start building smarter, resilient farming decisions.")}
-              {mode === "forgot" && t("auth_forgot_subtitle", "Enter your email to receive recovery instructions.")}
+            <p className="mt-2 text-sm text-slate-600">
+              {mode === "signin" && "Sign in to continue to your farm intelligence dashboard."}
+              {mode === "signup" && "Start building smarter, resilient farming decisions."}
+              {mode === "forgot" && "Enter your email to receive recovery instructions."}
             </p>
           </div>
 
           {/* Feedback Alerts */}
           {errorMsg && (
-            <div className="bg-red-50 border border-red-200 text-red-700 p-3.5 rounded-xl text-xs flex items-center gap-2.5 animate-in fade-in">
+            <div className="bg-red-50 border border-red-200 text-red-700 p-3.5 rounded-xl text-xs flex items-center gap-2.5">
               <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-500" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-3.5 rounded-xl text-xs flex items-center gap-2.5 animate-in fade-in">
+            <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 p-3.5 rounded-xl text-xs flex items-center gap-2.5">
               <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-600" />
               <span>{successMsg}</span>
             </div>
@@ -261,14 +203,14 @@ export default function AuthPage() {
             {mode === "signup" && (
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  {t("auth_name_label", "Full Name")}
+                  Full Name
                 </label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Gurpreet Singh / Ramesh Kumar"
+                  placeholder="e.g. Gurpreet Singh"
                   className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-2xs"
                 />
               </div>
@@ -276,7 +218,7 @@ export default function AuthPage() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                {t("auth_email_label", "Email Address")}
+                Email Address
               </label>
               <input
                 type="email"
@@ -292,7 +234,7 @@ export default function AuthPage() {
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="block text-xs font-semibold text-slate-700">
-                    {t("auth_pass_label", "Password")}
+                    Password
                   </label>
                   {mode === "signin" && (
                     <button
@@ -304,7 +246,7 @@ export default function AuthPage() {
                       }}
                       className="text-xs text-emerald-700 hover:text-emerald-800 font-semibold"
                     >
-                      {t("auth_forgot_link", "Forgot Password?")}
+                      Forgot password?
                     </button>
                   )}
                 </div>
@@ -322,7 +264,7 @@ export default function AuthPage() {
             {mode === "signup" && (
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  {t("auth_confirm_pass", "Confirm Password")}
+                  Confirm Password
                 </label>
                 <input
                   type="password"
@@ -342,12 +284,12 @@ export default function AuthPage() {
             >
               <span>
                 {isSubmitting
-                  ? t("common_loading", "Processing...")
+                  ? "Processing..."
                   : mode === "signin"
-                  ? t("auth_signin_btn", "Sign In")
+                  ? "Sign In"
                   : mode === "signup"
-                  ? t("auth_signup_btn", "Create Account")
-                  : t("auth_reset_btn", "Send Reset Link")}
+                  ? "Create Account"
+                  : "Send Reset Link"}
               </span>
               {!isSubmitting && <ArrowRight className="w-4 h-4" />}
             </button>
@@ -360,7 +302,7 @@ export default function AuthPage() {
             </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-slate-50 px-3 text-slate-500 font-semibold">
-                {t("auth_or_divider", "Or continue with")}
+                Or continue with
               </span>
             </div>
           </div>
@@ -389,14 +331,14 @@ export default function AuthPage() {
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
               />
             </svg>
-            <span>{t("auth_google_btn", "Continue with Google")}</span>
+            <span>Continue with Google</span>
           </button>
 
           {/* Toggle Modes */}
           <div className="text-center text-xs text-slate-600 space-y-2 pt-2">
             {mode === "signin" && (
               <p>
-                {t("auth_no_account", "Don't have an account?")}{" "}
+                Don't have an account?{" "}
                 <button
                   type="button"
                   onClick={() => {
@@ -406,14 +348,14 @@ export default function AuthPage() {
                   }}
                   className="text-emerald-700 font-bold hover:underline"
                 >
-                  {t("auth_signup_btn", "Create Account")}
+                  Create Account
                 </button>
               </p>
             )}
 
             {mode === "signup" && (
               <p>
-                {t("auth_have_account", "Already have an account?")}{" "}
+                Already have an account?{" "}
                 <button
                   type="button"
                   onClick={() => {
@@ -423,7 +365,7 @@ export default function AuthPage() {
                   }}
                   className="text-emerald-700 font-bold hover:underline"
                 >
-                  {t("auth_signin_btn", "Sign In")}
+                  Sign In
                 </button>
               </p>
             )}
@@ -439,7 +381,7 @@ export default function AuthPage() {
                   }}
                   className="text-emerald-700 font-bold hover:underline"
                 >
-                  {t("auth_back_to_signin", "Back to Sign In")}
+                  Back to Sign In
                 </button>
               </p>
             )}

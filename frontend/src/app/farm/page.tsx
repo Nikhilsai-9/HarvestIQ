@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import AppLayout from "@/components/AppLayout";
-import { ALL_INDIA_LOCATIONS } from "@/lib/locationData";
+import { INDIA_STATES_DATA } from "@/data/indiaLocations";
 import {
   MapPin,
   Sprout,
@@ -37,20 +37,10 @@ export default function FarmSetupPage() {
   const [isFetchingWeather, setIsFetchingWeather] = useState(false);
 
   // Available districts for the selected state
-  const currentStateObj = ALL_INDIA_LOCATIONS.find((s) => s.state === selectedState) || ALL_INDIA_LOCATIONS[0];
+  const currentStateObj = INDIA_STATES_DATA.find((s) => s.state === selectedState) || INDIA_STATES_DATA[15];
   const availableDistricts = currentStateObj.districts;
 
   useEffect(() => {
-    const locSaved = localStorage.getItem("harvestiq_farm_location");
-    if (locSaved) {
-      try {
-        const l = JSON.parse(locSaved);
-        if (l.state) setSelectedState(l.state);
-        if (l.district) setSelectedDistrict(l.district);
-        if (l.location) setLocation(l.location);
-      } catch {}
-    }
-
     const saved = localStorage.getItem("harvestiq_farm_profile");
     if (saved) {
       try {
@@ -70,12 +60,13 @@ export default function FarmSetupPage() {
 
   const handleStateChange = (newState: string) => {
     setSelectedState(newState);
-    const sObj = ALL_INDIA_LOCATIONS.find((s) => s.state === newState);
+    const sObj = INDIA_STATES_DATA.find((s) => s.state === newState);
     if (sObj && sObj.districts.length > 0) {
       const firstDist = sObj.districts[0];
       setSelectedDistrict(firstDist);
       const locStr = village ? `${village}, ${firstDist}, ${newState}` : `${firstDist}, ${newState}`;
       setLocation(locStr);
+      if (sObj.defaultCrop) setCrop(sObj.defaultCrop);
     }
   };
 
@@ -108,57 +99,76 @@ export default function FarmSetupPage() {
           source: d.weather.source || "Open-Meteo Live",
         });
       }
-    } catch {
-      // Keep existing
+    } catch (e) {
+      console.warn("Weather fetch fallback:", e);
     } finally {
       setIsFetchingWeather(false);
     }
   };
 
-  const handleSave = async () => {
-    const locStr = village ? `${village}, ${selectedDistrict}, ${selectedState}` : `${selectedDistrict}, ${selectedState}`;
+  const soilTypes = [
+    { id: "loamy", name: "Loamy Soil", desc: "Balanced moisture retention & aeration. Ideal for wheat, pulses, vegetables." },
+    { id: "clay", name: "Clay Soil", desc: "High water-holding capacity. Ideal for paddy rice & sugarcane." },
+    { id: "sandy", name: "Sandy Soil", desc: "High drainage, low retention. Ideal for millets, groundnut, cotton." },
+    { id: "black", name: "Black Cotton Soil", desc: "High clay content with swelling capacity. Standard for cotton & soybean." },
+    { id: "alluvial", name: "Alluvial Soil", desc: "Rich fertile silt from river basins. High natural fertility for cereal grains." },
+    { id: "red", name: "Red / Laterite Soil", desc: "Porous & well-drained. Suitable for oilseeds, pulses, and plantation crops." },
+  ];
+
+  const crops = [
+    { id: "wheat", name: "Wheat (Rabi Season)", category: "Cereal Grain" },
+    { id: "rice", name: "Rice / Paddy (Kharif)", category: "Cereal Grain" },
+    { id: "maize", name: "Maize (Corn)", category: "Coarse Cereal" },
+    { id: "cotton", name: "Cotton", category: "Commercial Cash Crop" },
+    { id: "mustard", name: "Mustard (Rabi)", category: "Oilseed" },
+    { id: "soybean", name: "Soybean", category: "Oilseed & Pulse" },
+    { id: "sugarcane", name: "Sugarcane", category: "Commercial Crop" },
+    { id: "gram", name: "Chickpea / Gram", category: "Pulse" },
+  ];
+
+  const irrigationMethods = [
+    { id: "drip", name: "Drip Irrigation", eff: "90% Water Efficiency (Lowest Evaporation Loss)" },
+    { id: "sprinkler", name: "Sprinkler Irrigation", eff: "75% Water Efficiency (Moderate Uniformity)" },
+    { id: "flood", name: "Conventional Flood Irrigation", eff: "45% Water Efficiency (High Runoff & Deep Drainage Loss)" },
+    { id: "rainfed", name: "Rainfed (No Supplemental Water)", eff: "Dependent entirely on monsoon precipitation" },
+  ];
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
     const profile = {
       state: selectedState,
       district: selectedDistrict,
       village,
-      location: locStr,
+      location,
       crop,
       area,
       soil,
       irrigation,
-      weatherInfo
+      weatherInfo,
+      updatedAt: new Date().toISOString(),
     };
+
     localStorage.setItem("harvestiq_farm_profile", JSON.stringify(profile));
 
     try {
       await fetch("http://localhost:8000/api/farms", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(profile),
+        body: JSON.stringify({
+          location,
+          crop,
+          area,
+          soil,
+          irrigation,
+        }),
       });
     } catch {}
 
     setSavedSuccess(true);
     setTimeout(() => {
       router.push("/dashboard");
-    }, 1000);
+    }, 1200);
   };
-
-  const soilOptions = [
-    { id: "loamy", name: "Loamy Soil", desc: "Good balance of water and drainage (+5% yield)" },
-    { id: "clay_loam", name: "Clay Loam", desc: "High water retention for heavy root feeding" },
-    { id: "alluvial", name: "Alluvial Soil", desc: "Highly fertile river plain soils (+8% yield)" },
-    { id: "black_cotton", name: "Black Soil", desc: "Rich clay base ideal for moisture retention" },
-    { id: "sandy_loam", name: "Sandy Loam", desc: "Free draining; requires regular watering" },
-    { id: "sandy", name: "Sandy / Arid", desc: "High water percolation; prone to drought" },
-  ];
-
-  const irrigationOptions = [
-    { id: "drip", name: "Drip Irrigation", desc: "Highest water efficiency (+22% yield gain)" },
-    { id: "sprinkler", name: "Sprinkler System", desc: "Uniform coverage for undulating land" },
-    { id: "flood", name: "Flood / Furrow", desc: "Traditional gravity flow method" },
-    { id: "rainfed", name: "Rain-fed Only", desc: "Zero supplemental irrigation" },
-  ];
 
   return (
     <AppLayout title="My Farm" subtitle="Manage your farm location, soil texture, crop, and irrigation baseline">
@@ -190,7 +200,7 @@ export default function FarmSetupPage() {
                   onChange={(e) => handleStateChange(e.target.value)}
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium focus:outline-none focus:border-emerald-600"
                 >
-                  {ALL_INDIA_LOCATIONS.map((s) => (
+                  {INDIA_STATES_DATA.map((s) => (
                     <option key={s.state} value={s.state}>
                       {s.state}
                     </option>
@@ -214,157 +224,157 @@ export default function FarmSetupPage() {
                 </select>
               </div>
 
-              {/* Village / Town input */}
+              {/* Village Input */}
               <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">Village / Town / PIN (Optional)</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1">Village / Locality</label>
                 <input
                   type="text"
+                  placeholder="e.g. Samana, Nabha"
                   value={village}
                   onChange={(e) => handleVillageChange(e.target.value)}
-                  placeholder="e.g. Nabha, Samana"
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-600"
                 />
               </div>
             </div>
 
-            {/* Fetch Weather Button */}
-            <div className="flex justify-between items-center mt-2">
-              <span className="text-xs font-medium text-slate-500">
-                Selected Location: <strong className="text-slate-900">{location}</strong>
-              </span>
+            {/* Weather Card */}
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center flex-shrink-0">
+                  <CloudSun className="w-5 h-5 text-emerald-700" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-slate-900">
+                    Climate Normals for {selectedDistrict}, {selectedState}
+                  </h4>
+                  <p className="text-xs text-slate-500">
+                    Seasonal Temp: <strong className="text-slate-800">{weatherInfo.temp}°C</strong> | Normal Rainfall: <strong className="text-slate-800">{weatherInfo.rainfall} mm</strong>
+                  </p>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={fetchWeather}
                 disabled={isFetchingWeather}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition"
+                className="text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-white border border-slate-200 px-3 py-2 rounded-lg shadow-2xs hover:bg-slate-50 transition"
               >
-                {isFetchingWeather ? "Fetching..." : "Fetch Live Open-Meteo Weather"}
+                {isFetchingWeather ? "Fetching Live..." : "Refresh Climate Data"}
               </button>
-            </div>
-
-            {/* Weather preview */}
-            <div className="mt-3 bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <CloudSun className="w-6 h-6 text-amber-500" />
-                <div>
-                  <span className="text-xs font-bold text-slate-900 block">
-                    Climate Profile: Avg Temp {weatherInfo.temp}°C • Seasonal Rainfall {weatherInfo.rainfall} mm
-                  </span>
-                  <span className="text-[11px] text-slate-500">{weatherInfo.source}</span>
-                </div>
-              </div>
-              <span className="text-xs bg-white text-emerald-800 font-bold px-2.5 py-1 rounded-lg border border-emerald-200">
-                Open-Meteo Verified
-              </span>
             </div>
           </div>
 
-          <hr className="border-slate-100" />
-
-          {/* Step 2 & 3: Crop and Farm Size */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <form onSubmit={handleSave} className="space-y-6">
+            {/* Primary Crop */}
             <div>
               <label className="block text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
                 <Sprout className="w-4 h-4 text-emerald-600" />
-                <span>Crop Selection</span>
+                <span>Primary Crop</span>
               </label>
-              <select
-                value={crop}
-                onChange={(e) => setCrop(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-emerald-600"
-              >
-                <option value="wheat">Wheat (Rabi — MSP ₹2,275/qt)</option>
-                <option value="rice">Paddy Rice (Kharif — MSP ₹2,300/qt)</option>
-                <option value="maize">Maize (Kharif — MSP ₹2,090/qt)</option>
-                <option value="cotton">Cotton (Kharif — MSP ₹7,121/qt)</option>
-                <option value="mustard">Mustard (Rabi — MSP ₹5,650/qt)</option>
-              </select>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {crops.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setCrop(c.id)}
+                    className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                      crop === c.id
+                        ? "bg-emerald-50 border-emerald-600 text-emerald-950 font-bold shadow-2xs"
+                        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    <p className="text-xs font-bold">{c.name}</p>
+                    <span className="text-[10px] text-slate-500 block mt-0.5">{c.category}</span>
+                  </button>
+                ))}
+              </div>
             </div>
 
+            {/* Farm Area */}
             <div>
               <label className="block text-sm font-bold text-slate-900 mb-1">
-                Farm Size (Hectares)
+                Field Area (in Hectares)
               </label>
-              <input
-                type="number"
-                min={0.5}
-                max={100}
-                step={0.5}
-                value={area}
-                onChange={(e) => setArea(parseFloat(e.target.value) || 1.0)}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-emerald-600"
-              />
-              <span className="text-[11px] text-slate-500 mt-1 block">1 hectare ≈ 2.47 acres</span>
+              <p className="text-xs text-slate-500 mb-2">1 Hectare ≈ 2.47 Acres</p>
+              <div className="flex items-center gap-3">
+                <input
+                  type="number"
+                  min="0.1"
+                  max="100"
+                  step="0.1"
+                  value={area}
+                  onChange={(e) => setArea(parseFloat(e.target.value) || 1.0)}
+                  className="w-32 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600"
+                />
+                <span className="text-xs font-semibold text-slate-600">
+                  Hectares (≈ {(area * 2.471).toFixed(1)} Acres)
+                </span>
+              </div>
             </div>
-          </div>
 
-          <hr className="border-slate-100" />
-
-          {/* Soil Selector */}
-          <div>
-            <label className="block text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-emerald-600" />
-              <span>Soil Texture &amp; Quality</span>
-            </label>
-            <p className="text-xs text-slate-500 mb-3">
-              Select your field soil type. Our AquaCrop physics model adjusts water retention accordingly.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {soilOptions.map((s) => (
-                <button
-                  type="button"
-                  key={s.id}
-                  onClick={() => setSoil(s.id)}
-                  className={`p-3.5 rounded-xl border text-left transition ${
-                    soil === s.id
-                      ? "border-emerald-600 bg-emerald-50/70 ring-2 ring-emerald-600/20"
-                      : "border-slate-200 bg-white hover:border-emerald-300 hover:bg-slate-50"
-                  }`}
-                >
-                  <div className="text-xs font-bold text-slate-900">{s.name}</div>
-                  <div className="text-[11px] text-slate-500 mt-1">{s.desc}</div>
-                </button>
-              ))}
+            {/* Soil Texture Classification */}
+            <div>
+              <label className="block text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
+                <Layers className="w-4 h-4 text-emerald-600" />
+                <span>Soil Texture Classification</span>
+              </label>
+              <p className="text-xs text-slate-500 mb-2">
+                AquaCrop physical water retention curves are parameterized by soil texture.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {soilTypes.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSoil(s.id)}
+                    className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
+                      soil === s.id
+                        ? "bg-emerald-50 border-emerald-600 text-emerald-950 font-bold shadow-2xs"
+                        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    <p className="text-xs font-bold text-slate-900">{s.name}</p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">{s.desc}</p>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <hr className="border-slate-100" />
-
-          {/* Irrigation Selector */}
-          <div>
-            <label className="block text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
-              <Droplets className="w-4 h-4 text-emerald-600" />
-              <span>Primary Irrigation Method</span>
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mt-3">
-              {irrigationOptions.map((i) => (
-                <button
-                  type="button"
-                  key={i.id}
-                  onClick={() => setIrrigation(i.id)}
-                  className={`p-3.5 rounded-xl border text-left transition ${
-                    irrigation === i.id
-                      ? "border-emerald-600 bg-emerald-50/70 ring-2 ring-emerald-600/20"
-                      : "border-slate-200 bg-white hover:border-emerald-300 hover:bg-slate-50"
-                  }`}
-                >
-                  <div className="text-xs font-bold text-slate-900">{i.name}</div>
-                  <div className="text-[11px] text-slate-500 mt-1">{i.desc}</div>
-                </button>
-              ))}
+            {/* Baseline Irrigation Method */}
+            <div>
+              <label className="block text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
+                <Droplets className="w-4 h-4 text-sky-600" />
+                <span>Baseline Irrigation Method</span>
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {irrigationMethods.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setIrrigation(m.id)}
+                    className={`p-3.5 rounded-xl border text-left transition cursor-pointer ${
+                      irrigation === m.id
+                        ? "bg-emerald-50 border-emerald-600 text-emerald-950 font-bold shadow-2xs"
+                        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    <p className="text-xs font-bold text-slate-900">{m.name}</p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">{m.eff}</p>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Step 6: Save Button */}
-          <div className="pt-4 flex justify-end">
-            <button
-              type="button"
-              onClick={handleSave}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition flex items-center gap-2"
-            >
-              <Save className="w-4 h-4" /> Save My Farm Profile →
-            </button>
-          </div>
+            {/* Save Button */}
+            <div className="pt-4 border-t border-slate-100 flex items-center gap-3">
+              <button
+                type="submit"
+                className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-6 py-3 rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer"
+              >
+                <Save className="w-4 h-4" />
+                <span>Save Farm Setup</span>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </AppLayout>

@@ -2,16 +2,11 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { useLanguage } from "@/context/LanguageContext";
 import {
   Bot,
   X,
   Minus,
   Send,
-  Sparkles,
-  ChevronDown,
-  Sprout,
-  CornerDownLeft,
 } from "lucide-react";
 
 interface ChatMessage {
@@ -23,9 +18,9 @@ interface ChatMessage {
 
 export default function GlobalChatbot() {
   const { user } = useAuth();
-  const { language, setLanguage, languages, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
+  const [language, setLanguage] = useState("en");
   const [inputMsg, setInputMsg] = useState("");
   const [isThinking, setIsThinking] = useState(false);
 
@@ -33,7 +28,7 @@ export default function GlobalChatbot() {
     {
       id: "initial-welcome",
       sender: "bot",
-      text: t("chat_welcome_msg", "Hello! I'm HarvestIQ AI. I can help you understand your farm, compare strategies, check crop-related information, and plan your next decision."),
+      text: "Hello! I'm HarvestIQ AI. I can help you understand your farm, compare strategies, check crop-related information, and plan your next decision.",
       timestamp: "Now",
     },
   ]);
@@ -51,22 +46,14 @@ export default function GlobalChatbot() {
   // Load saved farm profile for context
   const getFarmContext = () => {
     try {
-      const locSaved = localStorage.getItem("harvestiq_farm_location");
-      let loc = "Patiala, Punjab";
-      if (locSaved) {
-        const l = JSON.parse(locSaved);
-        if (l.location) loc = l.location;
-      }
-
       const saved = localStorage.getItem("harvestiq_farm_profile");
       if (saved) {
         const d = JSON.parse(saved);
         return {
-          location: d.location || loc,
+          location: d.location || "Patiala, Punjab",
           crop: d.crop || "wheat",
         };
       }
-      return { location: loc, crop: "wheat" };
     } catch {}
     return {
       location: "Patiala, Punjab",
@@ -143,7 +130,7 @@ export default function GlobalChatbot() {
           aria-label="Ask HarvestIQ AI"
         >
           <Bot className="w-4 h-4 text-emerald-200" />
-          <span className="hidden sm:inline">{t("chat_btn_text", "Ask HarvestIQ")}</span>
+          <span className="hidden sm:inline">Ask HarvestIQ</span>
         </button>
       )}
 
@@ -161,11 +148,9 @@ export default function GlobalChatbot() {
                 <Bot className="w-4 h-4 text-emerald-300" />
               </div>
               <div>
-                <h3 className="font-bold text-xs sm:text-sm leading-tight">
-                  {t("chat_header_title", "HarvestIQ AI")}
-                </h3>
+                <h3 className="font-bold text-xs sm:text-sm leading-tight">HarvestIQ AI</h3>
                 <p className="text-[11px] text-emerald-200/80 leading-tight">
-                  {t("chat_header_subtitle", "Your agricultural decision assistant")}
+                  Your agricultural decision assistant
                 </p>
               </div>
             </div>
@@ -174,15 +159,22 @@ export default function GlobalChatbot() {
             <div className="flex items-center gap-1.5">
               <select
                 value={language}
-                onChange={(e) => setLanguage(e.target.value as any)}
+                onChange={(e) => setLanguage(e.target.value)}
                 className="bg-emerald-950/80 text-emerald-200 text-[11px] font-semibold rounded-lg px-2 py-1 border border-emerald-700/60 focus:outline-none cursor-pointer"
                 title="Select language"
               >
-                {languages.map((l) => (
-                  <option key={l.code} value={l.code}>
-                    {l.nativeName}
-                  </option>
-                ))}
+                <option value="en">English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                <option value="mr">मराठी (Marathi)</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="ml">മലയാളം (Malayalam)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="gu">ગુજરાતી (Gujarati)</option>
+                <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                <option value="ur">اردو (Urdu)</option>
               </select>
 
               <button
@@ -235,7 +227,7 @@ export default function GlobalChatbot() {
                   <div className="flex justify-start">
                     <div className="bg-white border border-slate-200 text-slate-600 rounded-2xl rounded-bl-none px-3.5 py-2.5 text-xs flex items-center gap-2 shadow-2xs">
                       <span className="w-2 h-2 bg-emerald-600 rounded-full animate-ping" />
-                      <span>{t("chat_thinking", "Thinking...")}</span>
+                      <span>Thinking...</span>
                     </div>
                   </div>
                 )}
@@ -252,7 +244,7 @@ export default function GlobalChatbot() {
                   type="text"
                   value={inputMsg}
                   onChange={(e) => setInputMsg(e.target.value)}
-                  placeholder={t("chat_input_placeholder", "Ask about crops, yield, irrigation...")}
+                  placeholder="Ask about crops, yield, irrigation..."
                   className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-xs"
                 />
                 <button

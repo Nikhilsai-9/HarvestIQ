@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { useLanguage } from "@/context/LanguageContext";
 import HarvestIQLogo from "./HarvestIQLogo";
 import {
   LayoutDashboard,
@@ -25,17 +24,16 @@ export default function AppSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, signOut } = useAuth();
-  const { t } = useLanguage();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const navItems = [
-    { name: t("nav_dashboard", "Dashboard"), href: "/dashboard", icon: LayoutDashboard },
-    { name: t("nav_farm", "My Farm"), href: "/farm", icon: Sprout },
-    { name: t("nav_simulation", "Simulation"), href: "/simulator", icon: PlayCircle },
-    { name: t("nav_scenarios", "Scenarios"), href: "/scenarios", icon: GitCompare },
-    { name: t("nav_analytics", "Analytics"), href: "/analytics", icon: BarChart3 },
-    { name: t("nav_decision_table", "Decision Table"), href: "/decision-table", icon: TableProperties },
-    { name: t("nav_assistant", "AI Assistant"), href: "/assistant", icon: Bot },
+    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { name: "My Farm", href: "/farm", icon: Sprout },
+    { name: "Simulation", href: "/simulator", icon: PlayCircle },
+    { name: "Scenarios", href: "/scenarios", icon: GitCompare },
+    { name: "Analytics", href: "/analytics", icon: BarChart3 },
+    { name: "Decision Table", href: "/decision-table", icon: TableProperties },
+    { name: "Ask HarvestIQ", href: "/assistant", icon: Bot },
   ];
 
   const handleSignOut = async () => {
@@ -119,7 +117,7 @@ export default function AppSidebar() {
             }`}
           >
             <HelpCircle className="w-4 h-4 text-slate-400" />
-            <span>{t("nav_help", "Help & Support")}</span>
+            <span>Help &amp; Support</span>
           </Link>
 
           <Link
@@ -132,7 +130,7 @@ export default function AppSidebar() {
             }`}
           >
             <Settings className="w-4 h-4 text-slate-400" />
-            <span>{t("nav_settings", "Settings")}</span>
+            <span>Settings</span>
           </Link>
 
           <button
@@ -140,7 +138,7 @@ export default function AppSidebar() {
             className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 transition cursor-pointer"
           >
             <LogOut className="w-4 h-4 text-red-500" />
-            <span>{t("nav_logout", "Sign Out")}</span>
+            <span>Sign Out</span>
           </button>
         </div>
       </aside>

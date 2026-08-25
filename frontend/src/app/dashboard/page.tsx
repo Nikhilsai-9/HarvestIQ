@@ -4,8 +4,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import AppLayout from "@/components/AppLayout";
 import { useAuth } from "@/context/AuthContext";
-import { useLanguage } from "@/context/LanguageContext";
-import LocationModal from "@/components/LocationModal";
 import {
   MapPin,
   Sprout,
@@ -19,18 +17,14 @@ import {
   Clock,
   ExternalLink,
   ChevronRight,
-  RefreshCw,
 } from "lucide-react";
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  const { t } = useLanguage();
-  const [showLocationModal, setShowLocationModal] = useState(false);
-
   const [farmData, setFarmData] = useState({
-    location: "Patiala, Punjab, India",
+    location: "Patiala, Punjab",
     crop: "Wheat (Rabi)",
-    area: "2.0 Hectares",
+    area: "2.0 hectares",
     soil: "Loamy Soil",
     irrigation: "Drip Irrigation",
   });
@@ -46,70 +40,35 @@ export default function DashboardPage() {
       "Precision drip irrigation prevents vegetative water stress during critical root initiation, maximizing nitrogen efficiency and protecting farm profit against rainfall deficits.",
   });
 
-  const loadFarmInfo = () => {
-    // 1. Check saved location
-    const locSaved = localStorage.getItem("harvestiq_farm_location");
-    let detectedLocation = "Patiala, Punjab, India";
-    if (locSaved) {
+  useEffect(() => {
+    const saved = localStorage.getItem("harvestiq_farm_profile");
+    if (saved) {
       try {
-        const l = JSON.parse(locSaved);
-        if (l.location) detectedLocation = l.location;
-      } catch {}
-    }
-
-    // 2. Check saved farm profile
-    const savedProfile = localStorage.getItem("harvestiq_farm_profile");
-    if (savedProfile) {
-      try {
-        const d = JSON.parse(savedProfile);
+        const d = JSON.parse(saved);
         setFarmData({
-          location: d.location || detectedLocation,
+          location: d.location || "Patiala, Punjab",
           crop: `${d.crop ? d.crop.charAt(0).toUpperCase() + d.crop.slice(1) : "Wheat"} (Rabi)`,
-          area: d.area ? `${d.area} Hectares` : "2.0 Hectares",
+          area: d.area ? `${d.area} hectares` : "2.0 hectares",
           soil: d.soil ? d.soil.replace("_", " ").toUpperCase() : "Loamy Soil",
           irrigation: d.irrigation ? d.irrigation.toUpperCase() : "Drip Irrigation",
         });
-        return;
       } catch {}
     }
-
-    setFarmData((prev) => ({
-      ...prev,
-      location: detectedLocation,
-    }));
-  };
-
-  useEffect(() => {
-    loadFarmInfo();
   }, []);
-
-  const handleLocationUpdated = (newLoc: string) => {
-    setFarmData((prev) => ({
-      ...prev,
-      location: newLoc,
-    }));
-    setShowLocationModal(false);
-  };
 
   const farmerName = user?.name ? user.name.split(" ")[0] : "Farmer";
 
   return (
-    <AppLayout title={t("dash_title", "Farmer Dashboard")}>
-      <LocationModal
-        isOpen={showLocationModal}
-        onClose={() => setShowLocationModal(false)}
-        onLocationSet={handleLocationUpdated}
-      />
-
+    <AppLayout title="Dashboard">
       <div className="space-y-6 max-w-6xl">
         {/* Welcome Section */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 className="font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
-              {t("dash_welcome", "Welcome back")}, {farmerName}
+              Good morning, {farmerName}
             </h1>
             <p className="text-sm text-slate-600 mt-1">
-              Seasonal decision intelligence, biophysical yield physics, and downside risk models.
+              Here is what is happening with your farm and seasonal decision intelligence.
             </p>
           </div>
         </div>
@@ -119,15 +78,15 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <Sprout className="w-5 h-5 text-emerald-600" />
-              <span>{t("dash_farm_summary", "Farm Overview")}</span>
+              <span>Farm Overview</span>
             </h2>
-            <button
-              onClick={() => setShowLocationModal(true)}
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200/70 cursor-pointer"
+            <Link
+              href="/farm"
+              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>{t("dash_update_location", "Update Location")}</span>
-            </button>
+              <span>Edit Farm Setup</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -135,22 +94,16 @@ export default function DashboardPage() {
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="flex items-center gap-2 text-slate-500 mb-1">
                 <MapPin className="w-4 h-4 text-emerald-600" />
-                <span className="text-[11px] font-bold uppercase tracking-wider">
-                  {t("dash_location_label", "Farm Location")}
-                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider">Farm Location</span>
               </div>
-              <p className="text-sm font-bold text-slate-900 truncate" title={farmData.location}>
-                {farmData.location}
-              </p>
+              <p className="text-sm font-bold text-slate-900">{farmData.location}</p>
             </div>
 
             {/* Active Crop */}
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="flex items-center gap-2 text-slate-500 mb-1">
                 <Sprout className="w-4 h-4 text-emerald-600" />
-                <span className="text-[11px] font-bold uppercase tracking-wider">
-                  {t("dash_crop_label", "Active Crop")}
-                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider">Active Crop</span>
               </div>
               <p className="text-sm font-bold text-slate-900">{farmData.crop}</p>
             </div>
@@ -159,9 +112,7 @@ export default function DashboardPage() {
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="flex items-center gap-2 text-slate-500 mb-1">
                 <span className="text-xs font-bold text-emerald-600">HA</span>
-                <span className="text-[11px] font-bold uppercase tracking-wider">
-                  {t("dash_area_label", "Field Area")}
-                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider">Field Area</span>
               </div>
               <p className="text-sm font-bold text-slate-900">{farmData.area}</p>
             </div>
@@ -170,9 +121,7 @@ export default function DashboardPage() {
             <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="flex items-center gap-2 text-slate-500 mb-1">
                 <Droplets className="w-4 h-4 text-sky-600" />
-                <span className="text-[11px] font-bold uppercase tracking-wider">
-                  {t("dash_irrigation_label", "Irrigation System")}
-                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider">Irrigation</span>
               </div>
               <p className="text-sm font-bold text-slate-900">{farmData.irrigation}</p>
             </div>
@@ -184,12 +133,12 @@ export default function DashboardPage() {
           <div className="relative z-10 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800 text-emerald-200 text-xs font-semibold border border-emerald-700">
               <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{t("dash_recommended_action", "Recommended Action for Your Farm")}</span>
+              <span>Recommended Action for Your Farm</span>
             </div>
 
             <div className="space-y-2">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                {t("dash_adopt_strategy", "Adopt Drip Irrigation + Split Nutrient Schedule")}
+                {recommendation.strategyName}
               </h2>
               <p className="text-xs sm:text-sm text-emerald-100/90 max-w-3xl leading-relaxed">
                 {recommendation.rationale}
@@ -228,7 +177,7 @@ export default function DashboardPage() {
                 href="/simulator"
                 className="bg-white hover:bg-emerald-50 text-emerald-900 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs flex items-center gap-1.5"
               >
-                <span>{t("dash_run_sim", "Run What-If Simulation")}</span>
+                <span>Run What-If Simulation</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
 
@@ -236,7 +185,7 @@ export default function DashboardPage() {
                 href="/decision-table"
                 className="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl border border-emerald-700 transition flex items-center gap-1.5"
               >
-                <span>{t("dash_audit_table", "View Decision Table")}</span>
+                <span>View Decision Table</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -245,9 +194,7 @@ export default function DashboardPage() {
 
         {/* 3. Quick Actions & Navigation */}
         <div>
-          <h3 className="text-sm font-bold text-slate-900 mb-3">
-            {t("dash_quick_actions", "Quick Actions")}
-          </h3>
+          <h3 className="text-sm font-bold text-slate-900 mb-3">Quick Actions</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Link
               href="/simulator"
@@ -257,7 +204,7 @@ export default function DashboardPage() {
                 <PlayCircle className="w-4 h-4" />
               </div>
               <h4 className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
-                {t("dash_run_sim", "Run Simulation")}
+                Run Simulation
               </h4>
               <p className="text-[11px] text-slate-500 mt-1">
                 Test rainfall drops and input cost surges
@@ -272,7 +219,7 @@ export default function DashboardPage() {
                 <Sprout className="w-4 h-4" />
               </div>
               <h4 className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
-                {t("dash_update_farm", "Farm Profile")}
+                Farm Profile
               </h4>
               <p className="text-[11px] text-slate-500 mt-1">
                 Edit soil texture, crop, and irrigation
@@ -287,7 +234,7 @@ export default function DashboardPage() {
                 <TrendingUp className="w-4 h-4" />
               </div>
               <h4 className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
-                {t("dash_view_scenarios", "Compare Scenarios")}
+                Compare Scenarios
               </h4>
               <p className="text-[11px] text-slate-500 mt-1">
                 Evaluate side-by-side strategy returns
@@ -302,7 +249,7 @@ export default function DashboardPage() {
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <h4 className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
-                {t("dash_audit_table", "Decision Table")}
+                Decision Table
               </h4>
               <p className="text-[11px] text-slate-500 mt-1">
                 Export comprehensive CSV comparison audit
