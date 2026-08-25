@@ -8,10 +8,9 @@ import HarvestIQLogo from "@/components/HarvestIQLogo";
 import {
   AlertCircle,
   CheckCircle2,
-  ArrowRight,
   ShieldCheck,
-  Sprout,
   TrendingUp,
+  Sprout,
 } from "lucide-react";
 
 export default function AuthPage() {
@@ -113,44 +112,44 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50 font-sans">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-white font-sans">
       {/* LEFT 48%: Agricultural Visual & Brand Identity */}
-      <div className="hidden lg:flex lg:w-[48%] relative bg-[#0b2416] p-12 flex-col justify-between overflow-hidden">
-        {/* Background Image with Overlay */}
+      <div className="hidden lg:flex lg:w-[48%] relative bg-[#092317] p-12 lg:p-16 flex-col justify-between overflow-hidden">
+        {/* Background Image */}
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay"
+          className="absolute inset-0 bg-cover bg-center opacity-45 mix-blend-luminosity"
           style={{
             backgroundImage: `url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80')`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#06170d] via-[#0b2416]/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#05170e] via-[#092317]/85 to-[#092317]/60" />
 
         {/* Top Brand Logo */}
         <div className="relative z-20">
           <HarvestIQLogo size="lg" href="/" />
         </div>
 
-        {/* Value Proposition Content */}
+        {/* Center / Value Proposition Content */}
         <div className="relative z-20 max-w-lg space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold backdrop-blur-md">
             <Sprout className="w-3.5 h-3.5 text-emerald-400" />
             <span>Decision Intelligence for Indian Agriculture</span>
           </div>
 
-          <h2 className="font-extrabold text-4xl text-white tracking-tight leading-tight">
+          <h2 className="font-extrabold text-4xl sm:text-5xl text-white tracking-tight leading-[1.15]">
             Smarter decisions.<br />Stronger farms.
           </h2>
 
-          <p className="text-emerald-100/90 text-sm leading-relaxed">
+          <p className="text-emerald-100/80 text-sm leading-relaxed max-w-md">
             HarvestIQ helps farmers understand risk, compare candidate strategies, optimize water and fertilizer, and plan each season with confidence.
           </p>
 
-          <div className="grid grid-cols-2 gap-4 pt-4 border-t border-emerald-800/60 text-xs">
-            <div className="flex items-center gap-2 text-emerald-200 font-medium">
+          <div className="flex items-center gap-6 pt-4 text-xs text-emerald-200">
+            <div className="flex items-center gap-2 font-medium">
               <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
               <span>Biophysical Yield Physics</span>
             </div>
-            <div className="flex items-center gap-2 text-emerald-200 font-medium">
+            <div className="flex items-center gap-2 font-medium">
               <TrendingUp className="w-4 h-4 text-emerald-400 flex-shrink-0" />
               <span>Downside Risk Protection</span>
             </div>
@@ -158,25 +157,25 @@ export default function AuthPage() {
         </div>
 
         {/* Bottom Footer Note */}
-        <div className="relative z-20 text-[11px] text-emerald-300/70">
+        <div className="relative z-20 text-xs text-emerald-300/60">
           © 2026 HarvestIQ Platform. All rights reserved.
         </div>
       </div>
 
-      {/* RIGHT 52%: Authentication Form */}
-      <div className="flex-1 flex flex-col justify-center py-12 px-6 sm:px-12 lg:px-16 xl:px-24">
+      {/* RIGHT 52%: Authentication Interface */}
+      <div className="flex-1 flex flex-col justify-center py-12 px-6 sm:px-12 lg:px-20 xl:px-28 bg-white">
         <div className="w-full max-w-md mx-auto space-y-7">
           {/* Header */}
           <div>
             <div className="lg:hidden mb-6">
               <HarvestIQLogo size="md" href="/" />
             </div>
-            <h1 className="font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+            <h1 className="font-extrabold text-3xl text-slate-900 tracking-tight">
               {mode === "signin" && "Welcome back"}
               {mode === "signup" && "Create your account"}
               {mode === "forgot" && "Reset your password"}
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-slate-500">
               {mode === "signin" && "Sign in to continue to your farm intelligence dashboard."}
               {mode === "signup" && "Start building smarter, resilient farming decisions."}
               {mode === "forgot" && "Enter your email to receive recovery instructions."}
@@ -198,9 +197,116 @@ export default function AuthPage() {
             </div>
           )}
 
-          {/* 1. Google Sign In Button — Prominent at TOP of auth form */}
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {mode === "signup" && (
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Gurpreet Singh"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-2xs"
+                />
+              </div>
+            )}
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                Email Address
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="farmer@example.com"
+                className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-2xs"
+              />
+            </div>
+
+            {mode !== "forgot" && (
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Password
+                  </label>
+                  {mode === "signin" && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMode("forgot");
+                        setErrorMsg(null);
+                        setSuccessMsg(null);
+                      }}
+                      className="text-xs text-emerald-700 hover:text-emerald-800 font-bold"
+                    >
+                      Forgot password?
+                    </button>
+                  )}
+                </div>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-2xs"
+                />
+              </div>
+            )}
+
+            {mode === "signup" && (
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Confirm Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-2xs"
+                />
+              </div>
+            )}
+
+            {/* Primary Action Button: Solid Green */}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full bg-[#0a8053] hover:bg-[#086c46] disabled:opacity-50 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-xs transition duration-150 cursor-pointer text-center mt-2"
+            >
+              {isSubmitting
+                ? "Processing..."
+                : mode === "signin"
+                ? "Sign In"
+                : mode === "signup"
+                ? "Create Account"
+                : "Send Reset Link"}
+            </button>
+          </form>
+
+          {/* OR Divider */}
           {mode !== "forgot" && (
             <div className="space-y-4">
+              <div className="relative my-2">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-slate-200" />
+                </div>
+                <div className="relative flex justify-center text-xs">
+                  <span className="bg-white px-3 text-slate-400 font-medium">
+                    OR
+                  </span>
+                </div>
+              </div>
+
+              {/* Google Sign In Button */}
               <button
                 type="button"
                 onClick={handleGoogleSignIn}
@@ -227,120 +333,11 @@ export default function AuthPage() {
                 </svg>
                 <span>Continue with Google</span>
               </button>
-
-              {/* Divider */}
-              <div className="relative my-4">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-200" />
-                </div>
-                <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-slate-50 px-3 text-slate-400 font-bold">
-                    Or with email
-                  </span>
-                </div>
-              </div>
             </div>
           )}
 
-          {/* 2. Email / Password Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === "signup" && (
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Gurpreet Singh"
-                  className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-2xs"
-                />
-              </div>
-            )}
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Email Address
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@example.com"
-                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-2xs"
-              />
-            </div>
-
-            {mode !== "forgot" && (
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Password
-                  </label>
-                  {mode === "signin" && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMode("forgot");
-                        setErrorMsg(null);
-                        setSuccessMsg(null);
-                      }}
-                      className="text-xs text-emerald-700 hover:text-emerald-800 font-semibold"
-                    >
-                      Forgot password?
-                    </button>
-                  )}
-                </div>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-2xs"
-                />
-              </div>
-            )}
-
-            {mode === "signup" && (
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  Confirm Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-2xs"
-                />
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-xs transition duration-200 cursor-pointer flex items-center justify-center gap-2"
-            >
-              <span>
-                {isSubmitting
-                  ? "Processing..."
-                  : mode === "signin"
-                  ? "Sign In with Email"
-                  : mode === "signup"
-                  ? "Create Account"
-                  : "Send Reset Link"}
-              </span>
-              {!isSubmitting && <ArrowRight className="w-4 h-4" />}
-            </button>
-          </form>
-
           {/* Toggle Modes */}
-          <div className="text-center text-xs text-slate-600 space-y-2 pt-2 border-t border-slate-100">
+          <div className="text-center text-xs text-slate-600 pt-2">
             {mode === "signin" && (
               <p>
                 Don't have an account?{" "}
@@ -353,7 +350,7 @@ export default function AuthPage() {
                   }}
                   className="text-emerald-700 font-bold hover:underline"
                 >
-                  Create Account
+                  Create an account
                 </button>
               </p>
             )}

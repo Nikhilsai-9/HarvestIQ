@@ -7,6 +7,7 @@ import {
   X,
   Minus,
   Send,
+  Sprout,
 } from "lucide-react";
 
 interface ChatMessage {
@@ -126,11 +127,11 @@ export default function GlobalChatbot() {
             setIsOpen(true);
             setIsMinimized(false);
           }}
-          className="flex items-center gap-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl hover:shadow-2xl transition duration-200 cursor-pointer border border-emerald-500/40"
+          className="flex items-center gap-2 bg-[#0a8053] hover:bg-[#086c46] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg hover:shadow-xl transition duration-150 cursor-pointer"
           aria-label="Ask HarvestIQ AI"
         >
-          <Bot className="w-4 h-4 text-emerald-200" />
-          <span className="hidden sm:inline">Ask HarvestIQ</span>
+          <Sprout className="w-4 h-4 text-emerald-200" />
+          <span>Ask HarvestIQ</span>
         </button>
       )}
 
