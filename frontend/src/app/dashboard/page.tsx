@@ -5,18 +5,18 @@ import Link from "next/link";
 import AppLayout from "@/components/AppLayout";
 import { useAuth } from "@/context/AuthContext";
 import {
-  MapPin,
   Sprout,
   Droplets,
-  ArrowRight,
   TrendingUp,
+  Award,
+  ArrowRight,
   ShieldCheck,
   PlayCircle,
+  MapPin,
   Sparkles,
+  Calendar,
+  AlertCircle,
   CheckCircle2,
-  Clock,
-  ExternalLink,
-  ChevronRight,
 } from "lucide-react";
 
 export default function DashboardPage() {
@@ -29,18 +29,8 @@ export default function DashboardPage() {
     irrigation: "Drip Irrigation",
   });
 
-  const [recommendation, setRecommendation] = useState({
-    strategyName: "Drip Irrigation + Precision Nitrogen",
-    expectedProfit: "₹1,68,904",
-    netAdvantage: "+₹24,589",
-    expectedYield: "48.4 qt/ha",
-    waterSaved: "+22.0%",
-    riskLevel: "Low (0.0%)",
-    rationale:
-      "Precision drip irrigation prevents vegetative water stress during critical root initiation, maximizing nitrogen efficiency and protecting farm profit against rainfall deficits.",
-  });
-
   useEffect(() => {
+    // Check saved farm profile
     const saved = localStorage.getItem("harvestiq_farm_profile");
     if (saved) {
       try {
@@ -59,203 +49,208 @@ export default function DashboardPage() {
   const farmerName = user?.name ? user.name.split(" ")[0] : "Farmer";
 
   return (
-    <AppLayout title="Dashboard">
-      <div className="space-y-6 max-w-6xl">
-        {/* Welcome Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <AppLayout>
+      <div className="space-y-6">
+        {/* Top Greeting & Farm Summary */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
-            <h1 className="font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
-              Good morning, {farmerName}
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full w-fit mb-2 border border-emerald-200">
+              <Calendar className="w-3.5 h-3.5" /> Active Rabi Season (2025–26)
+            </div>
+            <h1 className="font-display font-extrabold text-2xl md:text-3xl text-slate-900 tracking-tight">
+              Good morning, {farmerName} 👋
             </h1>
-            <p className="text-sm text-slate-600 mt-1">
-              Here is what is happening with your farm and seasonal decision intelligence.
+            <p className="text-slate-600 text-sm mt-1">
+              Here is your farm's latest health and decision intelligence forecast.
             </p>
           </div>
-        </div>
 
-        {/* 1. Farm Overview Summary Cards */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-2xs">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Sprout className="w-5 h-5 text-emerald-600" />
-              <span>Farm Overview</span>
-            </h2>
-            <Link
-              href="/farm"
-              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
-            >
-              <span>Edit Farm Setup</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {/* Location */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="flex items-center gap-2 text-slate-500 mb-1">
-                <MapPin className="w-4 h-4 text-emerald-600" />
-                <span className="text-[11px] font-bold uppercase tracking-wider">Farm Location</span>
-              </div>
-              <p className="text-sm font-bold text-slate-900">{farmData.location}</p>
+          <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs space-y-1.5 min-w-[260px]">
+            <div className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
+              <MapPin className="w-4 h-4 text-emerald-600" />
+              <span>{farmData.location}</span>
             </div>
-
-            {/* Active Crop */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="flex items-center gap-2 text-slate-500 mb-1">
-                <Sprout className="w-4 h-4 text-emerald-600" />
-                <span className="text-[11px] font-bold uppercase tracking-wider">Active Crop</span>
-              </div>
-              <p className="text-sm font-bold text-slate-900">{farmData.crop}</p>
+            <div className="text-slate-600 flex justify-between">
+              <span>Crop &amp; Size:</span>
+              <strong className="text-slate-800">{farmData.crop} • {farmData.area}</strong>
             </div>
-
-            {/* Field Area */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="flex items-center gap-2 text-slate-500 mb-1">
-                <span className="text-xs font-bold text-emerald-600">HA</span>
-                <span className="text-[11px] font-bold uppercase tracking-wider">Field Area</span>
-              </div>
-              <p className="text-sm font-bold text-slate-900">{farmData.area}</p>
-            </div>
-
-            {/* Irrigation System */}
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="flex items-center gap-2 text-slate-500 mb-1">
-                <Droplets className="w-4 h-4 text-sky-600" />
-                <span className="text-[11px] font-bold uppercase tracking-wider">Irrigation</span>
-              </div>
-              <p className="text-sm font-bold text-slate-900">{farmData.irrigation}</p>
+            <div className="text-slate-600 flex justify-between">
+              <span>Soil &amp; Irrigation:</span>
+              <strong className="text-slate-800">{farmData.soil} • {farmData.irrigation}</strong>
             </div>
           </div>
         </div>
 
-        {/* 2. Recommended Action Hero Card */}
-        <div className="bg-emerald-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
-          <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800 text-emerald-200 text-xs font-semibold border border-emerald-700">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Recommended Action for Your Farm</span>
-            </div>
-
-            <div className="space-y-2">
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                {recommendation.strategyName}
+        {/* Recommended Strategy Banner */}
+        <div className="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 rounded-2xl p-6 md:p-8 text-white shadow-md relative overflow-hidden">
+          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2 bg-emerald-700/80 text-emerald-100 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Recommended Action for Your Farm
+              </div>
+              <h2 className="font-display font-bold text-xl md:text-2xl text-white">
+                Adopt Drip Irrigation + Split Nutrient Schedule
               </h2>
-              <p className="text-xs sm:text-sm text-emerald-100/90 max-w-3xl leading-relaxed">
-                {recommendation.rationale}
+              <p className="text-emerald-100/90 text-xs md:text-sm leading-relaxed">
+                Precision drip irrigation prevents vegetative water stress during critical crown root initiation, maximizing nitrogen uptake efficiency while conserving up to 255,000 liters of water.
               </p>
-            </div>
 
-            {/* Key Metrics Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-emerald-800/80">
-              <div className="bg-emerald-950/60 p-3 rounded-xl border border-emerald-800">
-                <span className="text-[11px] text-emerald-300 block">Expected Profit</span>
-                <span className="text-lg font-extrabold text-white">{recommendation.expectedProfit}</span>
-                <span className="text-[10px] text-emerald-400 font-bold block mt-0.5">{recommendation.netAdvantage} vs Flood</span>
-              </div>
-
-              <div className="bg-emerald-950/60 p-3 rounded-xl border border-emerald-800">
-                <span className="text-[11px] text-emerald-300 block">Expected Yield</span>
-                <span className="text-lg font-extrabold text-white">{recommendation.expectedYield}</span>
-                <span className="text-[10px] text-emerald-400 font-bold block mt-0.5">+13.1% higher return</span>
-              </div>
-
-              <div className="bg-emerald-950/60 p-3 rounded-xl border border-emerald-800">
-                <span className="text-[11px] text-emerald-300 block">Water Savings</span>
-                <span className="text-lg font-extrabold text-white">{recommendation.waterSaved}</span>
-                <span className="text-[10px] text-emerald-400 font-bold block mt-0.5">255k Liters conserved</span>
-              </div>
-
-              <div className="bg-emerald-950/60 p-3 rounded-xl border border-emerald-800">
-                <span className="text-[11px] text-emerald-300 block">Downside Risk</span>
-                <span className="text-lg font-extrabold text-white">{recommendation.riskLevel}</span>
-                <span className="text-[10px] text-emerald-400 font-bold block mt-0.5">Zero loss probability</span>
+              <div className="grid grid-cols-3 gap-4 pt-2">
+                <div>
+                  <span className="text-xs text-emerald-200 block">Expected Profit:</span>
+                  <strong className="text-lg font-bold">₹1,68,904</strong>
+                </div>
+                <div>
+                  <span className="text-xs text-emerald-200 block">Net Advantage:</span>
+                  <strong className="text-lg font-bold text-amber-300">+₹24,589</strong>
+                </div>
+                <div>
+                  <span className="text-xs text-emerald-200 block">Downside Risk:</span>
+                  <strong className="text-lg font-bold text-emerald-300">0.0% Loss Prob</strong>
+                </div>
               </div>
             </div>
 
-            <div className="pt-2 flex flex-wrap gap-3">
+            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
               <Link
                 href="/simulator"
-                className="bg-white hover:bg-emerald-50 text-emerald-900 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-xs flex items-center gap-1.5"
+                className="bg-white text-emerald-900 hover:bg-emerald-50 px-5 py-3 rounded-xl font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 text-center cursor-pointer"
               >
-                <span>Run What-If Simulation</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <PlayCircle className="w-4 h-4" /> Launch Simulator
               </Link>
-
               <Link
-                href="/decision-table"
-                className="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl border border-emerald-700 transition flex items-center gap-1.5"
+                href="/scenarios"
+                className="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-4 py-3 rounded-xl font-semibold text-sm transition text-center cursor-pointer"
               >
-                <span>View Decision Table</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                Why this is recommended →
               </Link>
             </div>
           </div>
         </div>
 
-        {/* 3. Quick Actions & Navigation */}
-        <div>
-          <h3 className="text-sm font-bold text-slate-900 mb-3">Quick Actions</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link
-              href="/simulator"
-              className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-600/60 hover:shadow-xs transition group"
-            >
-              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
-                <PlayCircle className="w-4 h-4" />
-              </div>
-              <h4 className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
-                Run Simulation
-              </h4>
-              <p className="text-[11px] text-slate-500 mt-1">
-                Test rainfall drops and input cost surges
-              </p>
-            </Link>
-
-            <Link
-              href="/farm"
-              className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-600/60 hover:shadow-xs transition group"
-            >
-              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
-                <Sprout className="w-4 h-4" />
-              </div>
-              <h4 className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
-                Farm Profile
-              </h4>
-              <p className="text-[11px] text-slate-500 mt-1">
-                Edit soil texture, crop, and irrigation
-              </p>
-            </Link>
-
-            <Link
-              href="/scenarios"
-              className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-600/60 hover:shadow-xs transition group"
-            >
-              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
-                <TrendingUp className="w-4 h-4" />
-              </div>
-              <h4 className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
-                Compare Scenarios
-              </h4>
-              <p className="text-[11px] text-slate-500 mt-1">
-                Evaluate side-by-side strategy returns
-              </p>
-            </Link>
-
+        {/* Recent Simulation Comparison Preview */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+            <div>
+              <h3 className="font-display font-bold text-lg text-slate-900">Recent Strategy Simulations</h3>
+              <p className="text-xs text-slate-500">Side-by-side trial comparison for Patiala trial field</p>
+            </div>
             <Link
               href="/decision-table"
-              className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-600/60 hover:shadow-xs transition group"
+              className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1"
             >
-              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <h4 className="text-xs font-bold text-slate-900 group-hover:text-emerald-700">
-                Decision Table
-              </h4>
-              <p className="text-[11px] text-slate-500 mt-1">
-                Export comprehensive CSV comparison audit
-              </p>
+              View Full Comparison Table →
             </Link>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Scenario A Card */}
+            <div className="border border-slate-200 rounded-xl p-4 bg-slate-50">
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-bold text-sm text-slate-900">Scenario A — Conventional Flood</span>
+                <span className="text-[11px] bg-slate-200 text-slate-700 font-semibold px-2 py-0.5 rounded">Baseline</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-xs py-2">
+                <div>
+                  <span className="text-slate-500 block">Yield</span>
+                  <strong className="text-slate-900 font-bold">42.8 qt/ha</strong>
+                </div>
+                <div>
+                  <span className="text-slate-500 block">Cost</span>
+                  <strong className="text-slate-900 font-bold">₹50,713</strong>
+                </div>
+                <div>
+                  <span className="text-slate-500 block">Profit</span>
+                  <strong className="text-slate-900 font-bold">₹1,44,315</strong>
+                </div>
+              </div>
+              <div className="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-slate-400" /> Standard flood watering (100 kg/ha fert)
+              </div>
+            </div>
+
+            {/* Scenario B Card */}
+            <div className="border-2 border-emerald-400 rounded-xl p-4 bg-emerald-50/50">
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-bold text-sm text-emerald-950">Scenario B — Drip + Precision Fert</span>
+                <span className="text-[11px] bg-emerald-600 text-white font-bold px-2 py-0.5 rounded">Winner 🏆</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-xs py-2">
+                <div>
+                  <span className="text-emerald-800 block">Yield</span>
+                  <strong className="text-emerald-950 font-bold">48.4 qt/ha</strong>
+                </div>
+                <div>
+                  <span className="text-emerald-800 block">Cost</span>
+                  <strong className="text-emerald-950 font-bold">₹51,404</strong>
+                </div>
+                <div>
+                  <span className="text-emerald-800 block">Profit</span>
+                  <strong className="text-emerald-700 font-extrabold text-sm">₹1,68,904</strong>
+                </div>
+              </div>
+              <div className="text-[11px] text-emerald-800 mt-1 flex items-center gap-1 font-semibold">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> +₹24,589 profit gain • +22% water efficiency
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Action triggers */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Link
+            href="/simulator"
+            className="bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl p-5 shadow-sm transition group flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="bg-emerald-100 text-emerald-800 p-3 rounded-xl">
+                <PlayCircle className="w-6 h-6" />
+              </div>
+              <div>
+                <strong className="font-display font-bold text-slate-900 block text-base group-hover:text-emerald-700 transition">
+                  Run What-If Test
+                </strong>
+                <span className="text-xs text-slate-500">Test rainfall drops &amp; price shocks</span>
+              </div>
+            </div>
+            <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-emerald-600 transition" />
+          </Link>
+
+          <Link
+            href="/assistant"
+            className="bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl p-5 shadow-sm transition group flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="bg-emerald-100 text-emerald-800 p-3 rounded-xl">
+                <Sparkles className="w-6 h-6" />
+              </div>
+              <div>
+                <strong className="font-display font-bold text-slate-900 block text-base group-hover:text-emerald-700 transition">
+                  Ask HarvestIQ Voice AI
+                </strong>
+                <span className="text-xs text-slate-500">Multilingual voice recommendations</span>
+              </div>
+            </div>
+            <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-emerald-600 transition" />
+          </Link>
+
+          <Link
+            href="/analytics"
+            className="bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl p-5 shadow-sm transition group flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="bg-emerald-100 text-emerald-800 p-3 rounded-xl">
+                <TrendingUp className="w-6 h-6" />
+              </div>
+              <div>
+                <strong className="font-display font-bold text-slate-900 block text-base group-hover:text-emerald-700 transition">
+                  Financial &amp; Yield Analytics
+                </strong>
+                <span className="text-xs text-slate-500">Inspect cost breakdowns &amp; risk</span>
+              </div>
+            </div>
+            <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-emerald-600 transition" />
+          </Link>
         </div>
       </div>
     </AppLayout>
