@@ -266,14 +266,22 @@ export default function AppHeader({ title, subtitle }: { title?: string; subtitl
             className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition cursor-pointer"
             aria-label="User profile menu"
           >
-            <div className="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-xs font-bold">
-              {user?.name ? user.name[0].toUpperCase() : "F"}
-            </div>
+            {user?.photoURL ? (
+              <img
+                src={user.photoURL}
+                alt={user?.name || "Farmer"}
+                className="w-7 h-7 rounded-lg object-cover ring-1 ring-emerald-500/50 flex-shrink-0"
+              />
+            ) : (
+              <div className="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+                {user?.name ? user.name[0].toUpperCase() : "F"}
+              </div>
+            )}
             <div className="hidden sm:block text-left">
               <p className="text-xs font-bold text-slate-900 leading-tight">
                 {user?.name || "Farmer"}
               </p>
-              <p className="text-[10px] text-slate-500 leading-tight">
+              <p className="text-[10px] text-slate-500 leading-tight truncate max-w-[140px]">
                 {user?.email || "farmer@harvestiq.ai"}
               </p>
             </div>
@@ -283,9 +291,22 @@ export default function AppHeader({ title, subtitle }: { title?: string; subtitl
           {/* Profile Dropdown Menu */}
           {profileOpen && (
             <div className="absolute right-0 mt-2 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 p-2 space-y-1 animate-in fade-in zoom-in-95 duration-150">
-              <div className="p-2 border-b border-slate-100 mb-1">
-                <p className="text-xs font-bold text-slate-900">{user?.name || "Farmer"}</p>
-                <p className="text-[11px] text-slate-500 truncate">{user?.email || "farmer@harvestiq.ai"}</p>
+              <div className="p-2 border-b border-slate-100 mb-1 flex items-center gap-2.5">
+                {user?.photoURL ? (
+                  <img
+                    src={user.photoURL}
+                    alt={user?.name || "Farmer"}
+                    className="w-9 h-9 rounded-full object-cover ring-1 ring-emerald-500/50 flex-shrink-0"
+                  />
+                ) : (
+                  <div className="w-9 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+                    {user?.name ? user.name[0].toUpperCase() : "F"}
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold text-slate-900 truncate">{user?.name || "Farmer"}</p>
+                  <p className="text-[11px] text-slate-500 truncate">{user?.email || "farmer@harvestiq.ai"}</p>
+                </div>
               </div>
 
               <Link
