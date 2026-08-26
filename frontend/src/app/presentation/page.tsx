@@ -102,9 +102,7 @@ export default function PresentationPage() {
                 </div>
               </div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-[#065f46] border border-emerald-300 text-xs font-extrabold uppercase tracking-wider">
-                <span>🌱 CAPSTONE REVIEW 2</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0a8053]"></span>
-                <span>TEAM ID: 45</span>
+                <span>🌱 TEAM ID: 45</span>
               </div>
             </div>
 
@@ -179,7 +177,7 @@ export default function PresentationPage() {
                   Why Indian Agriculture Needs <span className="text-[#0a8053]">Decision Intelligence</span>
                 </h2>
               </div>
-              <span className="text-xs font-bold text-slate-400">Team 45 • Review 2</span>
+              <span className="text-xs font-bold text-slate-400">Team 45</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto">
