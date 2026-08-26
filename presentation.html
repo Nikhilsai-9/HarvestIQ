@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FarmFusion (HarvestIQ) — Presentation 2 Deck</title>
+  <title>FarmFusion (HarvestIQ) — Project Presentation 2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,24 +22,20 @@
     }
     .slide-card {
       background: #ffffff;
-      border: 1px solid rgba(16, 185, 129, 0.15);
-      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 10px -3px rgba(16, 185, 129, 0.05);
-    }
-    .slide-card-mint {
-      background: #f0fdf4;
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 4px 10px -3px rgba(16, 185, 129, 0.04);
     }
     .slide {
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.98) translateY(16px);
-      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: scale(0.98) translateY(12px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 2.2rem 4.5rem;
+      padding: 1.8rem 3.5rem;
     }
     .slide.active {
       opacity: 1;
@@ -48,43 +44,41 @@
     }
     .slide.prev {
       opacity: 0;
-      transform: scale(1.02) translateY(-16px);
+      transform: scale(1.02) translateY(-12px);
     }
     .badge-mint {
       background-color: #ecfdf5;
       color: #065f46;
       border: 1px solid #a7f3d0;
     }
-    .text-brand-green {
-      color: #0a8053;
-    }
-    .bg-brand-green {
-      background-color: #0a8053;
-    }
     .dot-pattern {
       background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
+      background-size: 20px 20px;
     }
   </style>
 </head>
 <body class="bg-[#f8fafc] min-h-screen relative dot-pattern">
 
   <!-- Ambient Light Orbs -->
-  <div class="fixed top-[-5%] left-[-5%] w-[40vw] h-[40vw] rounded-full bg-emerald-100/60 blur-[100px] pointer-events-none"></div>
-  <div class="fixed bottom-[-5%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-teal-100/50 blur-[120px] pointer-events-none"></div>
+  <div class="fixed top-[-5%] left-[-5%] w-[45vw] h-[45vw] rounded-full bg-emerald-100/70 blur-[100px] pointer-events-none"></div>
+  <div class="fixed bottom-[-5%] right-[-5%] w-[45vw] h-[45vw] rounded-full bg-teal-100/60 blur-[120px] pointer-events-none"></div>
 
   <!-- Top Global Header Bar -->
-  <header class="fixed top-0 left-0 right-0 z-50 px-8 py-3.5 flex items-center justify-between border-b border-slate-200/80 bg-white/90 backdrop-blur-md shadow-2xs">
+  <header class="fixed top-0 left-0 right-0 z-50 px-8 py-3 flex items-center justify-between border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-2xs">
     <div class="flex items-center gap-4">
-      <img src="kare-logo.png" alt="Kalasalingam Academy" class="h-9 w-auto object-contain drop-shadow-xs" />
-      <img src="kare-code-logo.png" alt="KARE Code" class="h-9 w-auto object-contain rounded-full drop-shadow-xs" />
+      <img src="kare-logo.png" alt="Kalasalingam Academy" class="h-9 w-auto object-contain" />
+      <img src="kare-code-logo.png" alt="KARE Code" class="h-9 w-auto object-contain rounded-full" />
       <div class="h-5 w-px bg-slate-200"></div>
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#0a8053] animate-pulse"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#0a8053] animate-pulse"></span>
         <span class="font-display font-extrabold text-sm tracking-wide text-slate-800">
           FARMFUSION <span class="text-[#0a8053]">• HarvestIQ</span>
         </span>
       </div>
+      <a href="https://harvest-iq-tan.vercel.app/" target="_blank" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-[#065f46] text-xs font-bold hover:bg-emerald-100 transition shadow-2xs">
+        <span>🌐 Live App: harvest-iq-tan.vercel.app</span>
+        <span class="text-xs">↗</span>
+      </a>
     </div>
 
     <div class="flex items-center gap-3">
@@ -98,48 +92,72 @@
   </header>
 
   <!-- Main Slide Deck Container -->
-  <main id="slideContainer" class="relative w-screen h-screen pt-20 pb-16">
+  <main id="slideContainer" class="relative w-screen h-screen pt-16 pb-14">
 
     <!-- ================================================================= -->
-    <!-- SLIDE 1: TITLE & INSTITUTIONAL COVER -->
+    <!-- SLIDE 1: TITLE & TEAM DETAILS -->
     <!-- ================================================================= -->
     <section class="slide active" data-slide="1">
-      <div class="max-w-6xl mx-auto w-full my-auto text-center space-y-6">
-        <!-- Logo Trio -->
-        <div class="flex items-center justify-center gap-8 mb-2">
-          <img src="kare-logo.png" alt="KARE Emblem" class="h-16 w-auto object-contain drop-shadow-sm" />
-          <img src="farmfusion-logo.png" alt="FarmFusion" class="h-14 w-auto object-contain border border-slate-200 rounded-xl px-4 py-1.5 bg-white shadow-xs" />
-          <img src="kare-code-logo.png" alt="KARE Code" class="h-16 w-auto object-contain rounded-full drop-shadow-sm" />
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1">
+        <!-- Top Institutional Header -->
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-3">
+          <div class="flex items-center gap-5">
+            <img src="kare-logo.png" alt="KARE" class="h-14 w-auto object-contain" />
+            <img src="kare-code-logo.png" alt="KARE Code" class="h-14 w-auto object-contain rounded-full" />
+            <img src="farmfusion-logo.png" alt="FarmFusion" class="h-12 w-auto object-contain border border-slate-200 rounded-xl px-3 py-1 bg-white shadow-2xs" />
+          </div>
+          <div class="text-right">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full badge-mint text-xs font-bold uppercase tracking-wider">
+              🌱 Project Presentation 2 • Capstone Review
+            </span>
+            <p class="text-xs font-semibold text-slate-500 mt-1">Kalasalingam Academy of Research and Education (KARE)</p>
+          </div>
         </div>
 
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full badge-mint text-xs font-bold uppercase tracking-widest">
-          🌱 Project Presentation 2 • Capstone Evaluation
+        <!-- Center Hero Title -->
+        <div class="my-auto text-center space-y-3 py-2">
+          <h1 class="font-display font-black text-5xl sm:text-6xl text-slate-900 tracking-tight leading-tight">
+            FARMFUSION <span class="text-[#0a8053]">(HarvestIQ)</span>
+          </h1>
+          <p class="font-display font-bold text-xl sm:text-2xl text-slate-700 max-w-4xl mx-auto">
+            Agricultural Decision Intelligence: Biophysical Yield Physics, Downside Risk Modeling &amp; Multilingual AI
+          </p>
+          <div class="flex items-center justify-center gap-3 pt-1">
+            <a href="https://harvest-iq-tan.vercel.app/" target="_blank" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#0a8053] text-white text-xs font-bold shadow-sm hover:bg-[#086c46] transition">
+              <span>🚀 Open Live Deployment: https://harvest-iq-tan.vercel.app/</span>
+              <span>↗</span>
+            </a>
+          </div>
         </div>
 
-        <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl text-slate-900 tracking-tight leading-[1.1]">
-          FARMFUSION <span class="text-[#0a8053]">(HarvestIQ)</span>
-        </h1>
-
-        <p class="font-display font-medium text-xl sm:text-2xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-          Agricultural Decision Intelligence: Biophysical Yield Physics, Downside Risk Modeling &amp; Multilingual AI
-        </p>
-
-        <!-- Project Credentials Card -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto pt-4 text-left">
-          <div class="slide-card p-5 rounded-2xl">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0a8053] block mb-1">Student Lead</span>
-            <p class="text-base font-extrabold text-slate-900">Nikhil Sai &amp; Team</p>
-            <p class="text-xs text-slate-500 mt-0.5">Dept. of Computer Science &amp; Engg.</p>
+        <!-- Bottom Team & System Information Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2">
+          <div class="slide-card p-4 rounded-2xl border-l-4 border-l-[#0a8053]">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0a8053] block mb-1">Project Lead</span>
+            <p class="text-sm font-black text-slate-900">Nikhil Sai</p>
+            <p class="text-xs font-semibold text-slate-600">Reg No: 99220040854</p>
+            <p class="text-[11px] text-slate-400">Full-Stack &amp; ML Architect</p>
           </div>
-          <div class="slide-card p-5 rounded-2xl">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0a8053] block mb-1">Institution</span>
-            <p class="text-base font-extrabold text-slate-900">Kalasalingam Academy</p>
-            <p class="text-xs text-slate-500 mt-0.5">Deemed to be University (KARE)</p>
+
+          <div class="slide-card p-4 rounded-2xl border-l-4 border-l-teal-600">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700 block mb-1">Department</span>
+            <p class="text-sm font-black text-slate-900">Computer Science &amp; Engg.</p>
+            <p class="text-xs font-semibold text-slate-600">School of Computing</p>
+            <p class="text-[11px] text-slate-400">KARE Code Club</p>
           </div>
-          <div class="slide-card p-5 rounded-2xl">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0a8053] block mb-1">Architecture</span>
-            <p class="text-base font-extrabold text-slate-900">FastAPI • AquaCrop • Next.js</p>
-            <p class="text-xs text-slate-500 mt-0.5">10k Monte Carlo &amp; Gemini AI</p>
+
+          <div class="slide-card p-4 rounded-2xl border-l-4 border-l-amber-500">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 block mb-1">Evaluation Phase</span>
+            <p class="text-sm font-black text-slate-900">Review 2 (Mid-Term)</p>
+            <p class="text-xs font-semibold text-slate-600">Decision Intelligence Platform</p>
+            <p class="text-[11px] text-slate-400">Production Deployed</p>
+          </div>
+
+          <div class="slide-card p-4 rounded-2xl border-l-4 border-l-sky-600">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 block mb-1">Core Stack</span>
+            <p class="text-sm font-black text-slate-900">FastAPI • AquaCrop • Next.js</p>
+            <p class="text-xs font-semibold text-slate-600">Monte Carlo (10k) • Gemini AI</p>
+            <p class="text-[11px] text-slate-400">Firebase &amp; MongoDB Atlas</p>
           </div>
         </div>
       </div>
@@ -149,56 +167,64 @@
     <!-- SLIDE 2: THE PROBLEM STATEMENT -->
     <!-- ================================================================= -->
     <section class="slide" data-slide="2">
-      <div class="max-w-6xl mx-auto w-full space-y-6 my-auto">
-        <div class="space-y-1">
-          <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 02 • Problem Statement</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            Why Indian Agriculture Needs <span class="text-[#0a8053]">Decision Intelligence</span>
-          </h2>
-          <p class="text-sm text-slate-500 max-w-3xl">
-            Smallholder farmers face severe compounding risks without quantitative what-if simulation tools.
-          </p>
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+          <div>
+            <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 02 • Problem Statement</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              Why Indian Agriculture Needs <span class="text-[#0a8053]">Decision Intelligence</span>
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">Context: Smallholder Risk &amp; Uncertainty</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
-          <div class="slide-card p-6 rounded-2xl border-t-4 border-t-red-500 space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center font-bold text-lg">
-              🌧️
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto">
+          <div class="slide-card p-5 rounded-2xl border-t-4 border-t-red-500 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center font-bold text-base">🌧️</div>
+              <span class="text-xs font-extrabold text-red-600 bg-red-50 px-2.5 py-1 rounded-lg">High Impact</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900">Climate Volatility</h3>
+            <h3 class="font-display font-extrabold text-lg text-slate-900">Climate &amp; Rainfall Volatility</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Monsoon delays and dry spells during vegetative root initiation cause up to <strong>40% sudden yield drop</strong> under flood irrigation.
+              Monsoon delays and dry spells during vegetative root initiation cause up to <strong>40% sudden yield loss</strong> under flood irrigation without timely biophysical warnings.
             </p>
-            <div class="text-xs text-red-700 font-bold bg-red-50 p-2.5 rounded-xl border border-red-100">
-              +28% variability in Kharif rainfall normals
+            <div class="text-xs text-red-700 font-bold bg-red-50 p-2 rounded-xl border border-red-100">
+              📊 +28% variability in Kharif &amp; Rabi rainfall normals
             </div>
           </div>
 
-          <div class="slide-card p-6 rounded-2xl border-t-4 border-t-amber-500 space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg">
-              💸
+          <div class="slide-card p-5 rounded-2xl border-t-4 border-t-amber-500 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-base">💸</div>
+              <span class="text-xs font-extrabold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">Margin Squeeze</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900">Input Cost Shocks</h3>
+            <h3 class="font-display font-extrabold text-lg text-slate-900">Input Cost Shocks &amp; Waste</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Rising fertilizer and diesel expenses squeeze margins. Over-application of urea leads to nitrogen leaching with zero yield gain.
+              Rising urea, DAP, and electricity/diesel expenses squeeze margins. Over-watering causes deep nitrogen leaching with zero incremental yield return.
             </p>
-            <div class="text-xs text-amber-800 font-bold bg-amber-50 p-2.5 rounded-xl border border-amber-100">
-              35% input capital wasted on over-watering
+            <div class="text-xs text-amber-800 font-bold bg-amber-50 p-2 rounded-xl border border-amber-100">
+              ⚡ 35% input capital wasted on uncalibrated irrigation
             </div>
           </div>
 
-          <div class="slide-card p-6 rounded-2xl border-t-4 border-t-[#0a8053] space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#0a8053] flex items-center justify-center font-bold text-lg">
-              🎯
+          <div class="slide-card p-5 rounded-2xl border-t-4 border-t-[#0a8053] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-[#0a8053] flex items-center justify-center font-bold text-base">🎯</div>
+              <span class="text-xs font-extrabold text-[#065f46] bg-emerald-50 px-2.5 py-1 rounded-lg">Missing Tool</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-900">The "Intuition Trap"</h3>
+            <h3 class="font-display font-extrabold text-lg text-slate-900">The "Intuition Trap"</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Farmers lack quantitative tools to simulate: <em>"If rainfall drops 20%, will Drip Irrigation protect my seasonal profit?"</em>
+              Farmers rely on uncalibrated guesswork because existing apps only provide static weather forecasts with <strong>zero downside financial risk modeling</strong>.
             </p>
-            <div class="text-xs text-[#065f46] font-bold bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
-              Zero downside risk modeling in existing apps
+            <div class="text-xs text-[#065f46] font-bold bg-emerald-50 p-2 rounded-xl border border-emerald-200">
+              💡 Zero quantitative what-if simulations in existing apps
             </div>
           </div>
+        </div>
+
+        <div class="slide-card p-3 rounded-xl bg-slate-50 flex items-center justify-between text-xs text-slate-600">
+          <span class="font-bold text-slate-800">Key Research Question:</span>
+          <span>How can we give smallholders institutional-grade decision simulation before they spend a single rupee?</span>
         </div>
       </div>
     </section>
@@ -207,112 +233,134 @@
     <!-- SLIDE 3: OUR TRI-PILLAR SOLUTION -->
     <!-- ================================================================= -->
     <section class="slide" data-slide="3">
-      <div class="max-w-6xl mx-auto w-full space-y-6 my-auto">
-        <div class="space-y-1">
-          <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 03 • The Solution</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            FarmFusion: <span class="text-[#0a8053]">Tri-Pillar Decision Intelligence</span>
-          </h2>
-          <p class="text-sm text-slate-500 max-w-3xl">
-            Harmonizing biophysical crop physics, stochastic risk modeling, and generative AI into one seamless interface.
-          </p>
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+          <div>
+            <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 03 • The Solution</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              FarmFusion: <span class="text-[#0a8053]">Tri-Pillar Decision Intelligence</span>
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">Biophysics + Stochastics + AI</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
-          <div class="slide-card p-6 rounded-2xl space-y-3 hover:border-emerald-400 transition">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#0a8053] flex items-center justify-center font-bold text-lg">
-              🌱
-            </div>
-            <span class="text-[11px] font-extrabold text-[#0a8053] uppercase tracking-wider block">Pillar 1</span>
-            <h3 class="font-display font-bold text-lg text-slate-900">FAO AquaCrop Biophysics</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto">
+          <div class="slide-card p-5 rounded-2xl space-y-3 hover:border-emerald-400 transition">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#0a8053] flex items-center justify-center font-bold text-lg">🌱</div>
+            <span class="text-[10px] font-extrabold text-[#0a8053] uppercase tracking-wider block">Pillar 1 • Biophysics</span>
+            <h3 class="font-display font-extrabold text-lg text-slate-900">FAO AquaCrop Physics</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-              FAO-56 Penman-Monteith ET₀ calculations parameterized for 6 Indian soil textures (Loamy, Clay, Sandy, Black Cotton, Alluvial, Red).
+              Standardized FAO-56 Penman-Monteith ET₀ calculations parameterized for 6 Indian soil textures (Loamy, Clay, Sandy, Black Cotton, Alluvial, Red).
             </p>
-            <div class="pt-2 border-t border-slate-100 text-xs font-bold text-emerald-800">
-              ✓ Physical Moisture Retention Curves
-            </div>
+            <ul class="text-xs font-bold text-emerald-900 space-y-1 bg-emerald-50/70 p-2.5 rounded-xl">
+              <li>✓ Water retention curves (FC &amp; PWP)</li>
+              <li>✓ Daily root zone depletion tracking</li>
+            </ul>
           </div>
 
-          <div class="slide-card p-6 rounded-2xl space-y-3 hover:border-emerald-400 transition">
-            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-lg">
-              🎲
-            </div>
-            <span class="text-[11px] font-extrabold text-teal-700 uppercase tracking-wider block">Pillar 2</span>
-            <h3 class="font-display font-bold text-lg text-slate-900">Monte Carlo Risk Engine</h3>
+          <div class="slide-card p-5 rounded-2xl space-y-3 hover:border-teal-400 transition">
+            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-lg">🎲</div>
+            <span class="text-[10px] font-extrabold text-teal-700 uppercase tracking-wider block">Pillar 2 • Risk Modeling</span>
+            <h3 class="font-display font-extrabold text-lg text-slate-900">Monte Carlo Risk Engine</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Executes 10,000 stochastic simulation iterations per candidate scenario to calculate <strong>Probability of Loss</strong> and <strong>Value-at-Risk (VaR 95%)</strong>.
             </p>
-            <div class="pt-2 border-t border-slate-100 text-xs font-bold text-teal-800">
-              ✓ Gaussian Weather Shocks
-            </div>
+            <ul class="text-xs font-bold text-teal-900 space-y-1 bg-teal-50/70 p-2.5 rounded-xl">
+              <li>✓ Gaussian climate shocks</li>
+              <li>✓ Price distribution modeling</li>
+            </ul>
           </div>
 
-          <div class="slide-card p-6 rounded-2xl space-y-3 hover:border-emerald-400 transition">
-            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-lg">
-              🤖
-            </div>
-            <span class="text-[11px] font-extrabold text-sky-700 uppercase tracking-wider block">Pillar 3</span>
-            <h3 class="font-display font-bold text-lg text-slate-900">Multilingual Farmer AI</h3>
+          <div class="slide-card p-5 rounded-2xl space-y-3 hover:border-sky-400 transition">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-lg">🤖</div>
+            <span class="text-[10px] font-extrabold text-sky-700 uppercase tracking-wider block">Pillar 3 • Generative AI</span>
+            <h3 class="font-display font-extrabold text-lg text-slate-900">Multilingual Farmer AI</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Google Gemini LLM grounded in the farmer's actual soil texture, location, and simulation metrics. Supports 12 Indian languages with zero hallucination.
             </p>
-            <div class="pt-2 border-t border-slate-100 text-xs font-bold text-sky-800">
-              ✓ Context-Grounded Advisory
-            </div>
+            <ul class="text-xs font-bold text-sky-900 space-y-1 bg-sky-50/70 p-2.5 rounded-xl">
+              <li>✓ Context-grounded advice in 12 langs</li>
+              <li>✓ Explainable decision rationale</li>
+            </ul>
           </div>
+        </div>
+
+        <div class="slide-card p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex items-center justify-between text-xs text-emerald-950 font-bold">
+          <span>🎯 Result: Transparent, quantified decision recommendations with Net Advantage scores in Rupees.</span>
+          <span class="text-[#0a8053]">Sub-200ms Execution Time</span>
         </div>
       </div>
     </section>
 
     <!-- ================================================================= -->
-    <!-- SLIDE 4: END-TO-END SYSTEM PIPELINE -->
+    <!-- SLIDE 4: END-TO-END DATA PIPELINE -->
     <!-- ================================================================= -->
     <section class="slide" data-slide="4">
-      <div class="max-w-6xl mx-auto w-full space-y-5 my-auto">
-        <div class="space-y-1">
-          <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 04 • System Pipeline</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            End-to-End <span class="text-[#0a8053]">Data &amp; Inference Pipeline</span>
-          </h2>
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+          <div>
+            <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 04 • System Architecture</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              End-to-End <span class="text-[#0a8053]">Data &amp; Inference Pipeline</span>
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">High-Throughput Micro-Architecture</span>
         </div>
 
-        <div class="slide-card p-7 rounded-3xl space-y-5">
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+        <div class="slide-card p-5 rounded-3xl space-y-4 my-auto">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-center">
             <!-- Step 1 -->
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <span class="w-8 h-8 rounded-full bg-[#0a8053] text-white font-bold text-xs flex items-center justify-center mx-auto shadow-xs">1</span>
-              <h4 class="font-bold text-sm text-slate-900">Farmer Input</h4>
-              <p class="text-xs text-slate-500">Location Geocoding, Soil Texture, Crop, Field Area &amp; Irrigation</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#0a8053] text-white font-bold text-xs flex items-center justify-center mx-auto">1</span>
+              <h4 class="font-extrabold text-sm text-slate-900">Farmer Onboarding</h4>
+              <p class="text-[11px] text-slate-500">Location Geocoding, Soil Texture, Crop, Land Area &amp; Baseline Irrigation</p>
+              <div class="text-[10px] font-mono text-[#0a8053] font-bold">Pan-India Geocoding</div>
             </div>
 
             <!-- Step 2 -->
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <span class="w-8 h-8 rounded-full bg-[#0a8053] text-white font-bold text-xs flex items-center justify-center mx-auto shadow-xs">2</span>
-              <h4 class="font-bold text-sm text-slate-900">Climate &amp; Physics</h4>
-              <p class="text-xs text-slate-500">Open-Meteo 80-Yr Normals + AquaCrop Soil Moisture Retention Curve</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#0a8053] text-white font-bold text-xs flex items-center justify-center mx-auto">2</span>
+              <h4 class="font-extrabold text-sm text-slate-900">Climate &amp; Physics</h4>
+              <p class="text-[11px] text-slate-500">Open-Meteo 80-Yr Normals + AquaCrop Soil Moisture Retention Curve</p>
+              <div class="text-[10px] font-mono text-[#0a8053] font-bold">FAO-56 Penman-Monteith</div>
             </div>
 
             <!-- Step 3 -->
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <span class="w-8 h-8 rounded-full bg-[#0a8053] text-white font-bold text-xs flex items-center justify-center mx-auto shadow-xs">3</span>
-              <h4 class="font-bold text-sm text-slate-900">Stochastic Engine</h4>
-              <p class="text-xs text-slate-500">Monte Carlo 10k Paths + XGBoost Yield Regressor + Net Profit Model</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#0a8053] text-white font-bold text-xs flex items-center justify-center mx-auto">3</span>
+              <h4 class="font-extrabold text-sm text-slate-900">Stochastic Engine</h4>
+              <p class="text-[11px] text-slate-500">Monte Carlo 10k Paths + XGBoost Yield Regressor + Net Profit Distribution</p>
+              <div class="text-[10px] font-mono text-[#0a8053] font-bold">10,000 Iterations</div>
             </div>
 
             <!-- Step 4 -->
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <span class="w-8 h-8 rounded-full bg-[#0a8053] text-white font-bold text-xs flex items-center justify-center mx-auto shadow-xs">4</span>
-              <h4 class="font-bold text-sm text-slate-900">Actionable Output</h4>
-              <p class="text-xs text-slate-500">Winner Strategy, Decision Audit Table, Multilingual AI Explanations</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#0a8053] text-white font-bold text-xs flex items-center justify-center mx-auto">4</span>
+              <h4 class="font-extrabold text-sm text-slate-900">Actionable Output</h4>
+              <p class="text-[11px] text-slate-500">Winner Strategy, Decision Audit Table, Multilingual AI Explanations</p>
+              <div class="text-[10px] font-mono text-[#0a8053] font-bold">12 Indian Languages</div>
             </div>
           </div>
 
-          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900 flex flex-wrap items-center justify-between gap-3">
-            <span>⚡ FastAPI Async Backend</span>
-            <span>⏱️ End-to-End Latency: &lt; 180 ms</span>
-            <span>🔒 Real Firebase Google OAuth</span>
-            <span>📦 MongoDB Cloud Persistence</span>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-1 text-xs">
+            <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-[#065f46] font-bold text-center">
+              ⚡ FastAPI Async Core
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-[#065f46] font-bold text-center">
+              ⏱️ Latency: &lt; 180 ms
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-[#065f46] font-bold text-center">
+              🔒 Firebase Google OAuth
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-[#065f46] font-bold text-center">
+              📦 MongoDB Atlas Storage
+            </div>
           </div>
+        </div>
+
+        <div class="slide-card p-3 rounded-xl bg-slate-50 text-xs text-slate-600 flex items-center justify-between">
+          <span class="font-bold text-slate-800">Deployment Live URL:</span>
+          <a href="https://harvest-iq-tan.vercel.app/" target="_blank" class="text-[#0a8053] font-bold underline hover:text-emerald-800">https://harvest-iq-tan.vercel.app/</a>
         </div>
       </div>
     </section>
@@ -321,38 +369,46 @@
     <!-- SLIDE 5: BIOPHYSICAL YIELD & WATER COMPARISON (CHART) -->
     <!-- ================================================================= -->
     <section class="slide" data-slide="5">
-      <div class="max-w-6xl mx-auto w-full space-y-4 my-auto">
-        <div class="space-y-1">
-          <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 05 • Simulation Analytics</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            Biophysical Yield &amp; <span class="text-[#0a8053]">Water Savings Benchmark</span>
-          </h2>
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+          <div>
+            <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 05 • Simulation Analytics</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              Biophysical Yield &amp; <span class="text-[#0a8053]">Water Savings Benchmark</span>
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">Wheat (Rabi Season) • 6 Soil Types</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-8 slide-card p-5 rounded-3xl h-[320px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+          <div class="lg:col-span-8 slide-card p-4 rounded-3xl h-[280px]">
             <canvas id="yieldChart"></canvas>
           </div>
 
-          <div class="lg:col-span-4 space-y-3">
-            <div class="slide-card p-4 rounded-2xl border-l-4 border-l-[#0a8053] space-y-1">
-              <span class="text-[11px] text-slate-400 uppercase font-bold">Water Efficiency</span>
-              <p class="text-3xl font-black text-[#0a8053]">+22.0%</p>
-              <p class="text-xs text-slate-500">255,000 Liters conserved per hectare vs conventional flood</p>
+          <div class="lg:col-span-4 space-y-2.5">
+            <div class="slide-card p-3.5 rounded-2xl border-l-4 border-l-[#0a8053] space-y-0.5">
+              <span class="text-[10px] text-slate-400 uppercase font-bold">Water Efficiency</span>
+              <p class="text-2xl font-black text-[#0a8053]">+22.0% Saved</p>
+              <p class="text-xs text-slate-500">255,000 Liters conserved per hectare vs flood</p>
             </div>
 
-            <div class="slide-card p-4 rounded-2xl border-l-4 border-l-slate-800 space-y-1">
-              <span class="text-[11px] text-slate-400 uppercase font-bold">Yield Uplift</span>
-              <p class="text-3xl font-black text-slate-900">48.4 qt/ha</p>
-              <p class="text-xs text-slate-500">+5.6 qt/ha higher grain return under drought stress</p>
+            <div class="slide-card p-3.5 rounded-2xl border-l-4 border-l-slate-800 space-y-0.5">
+              <span class="text-[10px] text-slate-400 uppercase font-bold">Yield Uplift</span>
+              <p class="text-2xl font-black text-slate-900">48.4 qt/ha</p>
+              <p class="text-xs text-slate-500">+5.6 qt/ha higher grain return under drought</p>
             </div>
 
-            <div class="slide-card p-4 rounded-2xl border-l-4 border-l-amber-500 space-y-1">
-              <span class="text-[11px] text-slate-400 uppercase font-bold">Net Profit Advantage</span>
-              <p class="text-3xl font-black text-amber-600">+₹24,589</p>
+            <div class="slide-card p-3.5 rounded-2xl border-l-4 border-l-amber-500 space-y-0.5">
+              <span class="text-[10px] text-slate-400 uppercase font-bold">Net Profit Advantage</span>
+              <p class="text-2xl font-black text-amber-600">+₹24,589</p>
               <p class="text-xs text-slate-500">Total expected profit: ₹1,68,904 per season</p>
             </div>
           </div>
+        </div>
+
+        <div class="slide-card p-3 rounded-xl bg-emerald-50/70 text-xs text-[#065f46] font-bold flex items-center justify-between">
+          <span>✨ Finding: Precision Drip prevents vegetative water stress during crown root initiation, maximizing fertilizer uptake.</span>
+          <span>Verified on Patiala Loamy Soil</span>
         </div>
       </div>
     </section>
@@ -361,38 +417,46 @@
     <!-- SLIDE 6: MONTE CARLO DOWNSIDE RISK (DISTRIBUTION CHART) -->
     <!-- ================================================================= -->
     <section class="slide" data-slide="6">
-      <div class="max-w-6xl mx-auto w-full space-y-4 my-auto">
-        <div class="space-y-1">
-          <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 06 • Risk Modeling</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            Monte Carlo <span class="text-[#0a8053]">Downside Risk Distribution</span>
-          </h2>
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+          <div>
+            <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 06 • Risk Quantification</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              Monte Carlo <span class="text-[#0a8053]">Downside Risk Distribution</span>
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">10,000 Iteration Stochastic Model</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-8 slide-card p-5 rounded-3xl h-[320px]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center my-auto">
+          <div class="lg:col-span-8 slide-card p-4 rounded-3xl h-[280px]">
             <canvas id="riskChart"></canvas>
           </div>
 
-          <div class="lg:col-span-4 space-y-3">
-            <div class="slide-card p-4 rounded-2xl border-l-4 border-l-[#0a8053] space-y-1">
-              <span class="text-[11px] text-[#0a8053] uppercase font-bold">Loss Probability</span>
+          <div class="lg:col-span-4 space-y-2.5">
+            <div class="slide-card p-3.5 rounded-2xl border-l-4 border-l-[#0a8053] space-y-0.5">
+              <span class="text-[10px] text-[#0a8053] uppercase font-bold">Loss Probability</span>
               <p class="text-2xl font-black text-slate-900">0.0% (Zero Risk)</p>
-              <p class="text-xs text-slate-500">Drip + Precision Fert guarantees positive profit across all 10k simulations</p>
+              <p class="text-xs text-slate-500">Guarantees positive net profit across all 10k simulations</p>
             </div>
 
-            <div class="slide-card p-4 rounded-2xl border-l-4 border-l-red-500 space-y-1">
-              <span class="text-[11px] text-red-600 uppercase font-bold">Flood Risk Baseline</span>
-              <p class="text-2xl font-black text-slate-900">14.2% Risk</p>
-              <p class="text-xs text-slate-500">Flood irrigation incurs negative returns if rainfall drops &gt; 25%</p>
+            <div class="slide-card p-3.5 rounded-2xl border-l-4 border-l-red-500 space-y-0.5">
+              <span class="text-[10px] text-red-600 uppercase font-bold">Flood Risk Baseline</span>
+              <p class="text-2xl font-black text-slate-900">14.2% Ruin Risk</p>
+              <p class="text-xs text-slate-500">Incurs negative return if rainfall drops &gt; 25%</p>
             </div>
 
-            <div class="slide-card p-4 rounded-2xl border-l-4 border-l-amber-500 space-y-1">
-              <span class="text-[11px] text-amber-600 uppercase font-bold">Value at Risk (95% VaR)</span>
+            <div class="slide-card p-3.5 rounded-2xl border-l-4 border-l-amber-500 space-y-0.5">
+              <span class="text-[10px] text-amber-600 uppercase font-bold">Value at Risk (95% VaR)</span>
               <p class="text-2xl font-black text-amber-600">₹1,32,450</p>
-              <p class="text-xs text-slate-500">Worst-case 5th percentile profit remains safely above debt threshold</p>
+              <p class="text-xs text-slate-500">Worst-case 5th percentile profit safely covers debt</p>
             </div>
           </div>
+        </div>
+
+        <div class="slide-card p-3 rounded-xl bg-slate-50 text-xs text-slate-700 flex items-center justify-between">
+          <span class="font-bold">Risk Takeaway:</span>
+          <span>Drip + Precision Fert completely eliminates catastrophic downside loss even under 80-year drought extremes.</span>
         </div>
       </div>
     </section>
@@ -401,46 +465,54 @@
     <!-- SLIDE 7: MULTILINGUAL FARMER AI -->
     <!-- ================================================================= -->
     <section class="slide" data-slide="7">
-      <div class="max-w-6xl mx-auto w-full space-y-5 my-auto">
-        <div class="space-y-1">
-          <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 07 • Multilingual Accessibility</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            Context-Grounded <span class="text-[#0a8053]">Multilingual Farmer AI</span>
-          </h2>
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+          <div>
+            <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 07 • Generative AI &amp; Accessibility</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              Context-Grounded <span class="text-[#0a8053]">Multilingual Farmer AI</span>
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">12 Indian Languages • Zero Hallucination</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div class="slide-card p-6 rounded-3xl space-y-3.5">
-            <h3 class="font-display font-bold text-sm text-slate-800 flex items-center gap-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-auto">
+          <div class="slide-card p-5 rounded-3xl space-y-3">
+            <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-[#0a8053] animate-pulse"></span>
-              Live Multilingual Dialogue Example
+              Live Multilingual AI Chat Dialogue
             </h3>
-            <div class="space-y-3 text-xs">
-              <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-slate-800">
-                <strong>👨‍🌾 Farmer (Punjabi / Hindi / Telugu):</strong><br />
+            <div class="space-y-2.5 text-xs">
+              <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-slate-800">
+                <strong>👨‍🌾 Farmer (Punjabi / Telugu / Hindi):</strong><br />
                 "ਮੇਰੀ 2 ਹੈਕਟੇਅਰ ਕਣਕ ਲਈ ਡ੍ਰਿੱਪ ਸਿੰਚਾਈ ਨਾਲ ਕਿੰਨਾ ਮੁਨਾਫਾ ਵਧੇਗਾ?"
               </div>
-              <div class="bg-emerald-50/80 p-3.5 rounded-2xl border border-emerald-200 text-[#065f46] leading-relaxed">
+              <div class="bg-emerald-50/80 p-3 rounded-2xl border border-emerald-200 text-[#065f46] leading-relaxed">
                 <strong>🤖 HarvestIQ AI:</strong><br />
                 "ਤੁਹਾਡੇ ਪਟਿਆਲਾ ਫਾਰਮ ਲਈ, ਡ੍ਰਿੱਪ ਸਿੰਚਾਈ ਨਾਲ <strong>₹24,589 ਦਾ ਵਾਧੂ ਸ਼ੁੱਧ ਮੁਨਾਫਾ</strong> ਹੋਵੇਗਾ ਅਤੇ 22% ਪਾਣੀ ਦੀ ਬਚਤ ਹੋਵੇਗੀ। ਨਾਈਟ੍ਰੋਜਨ ਦੀ ਕੁਸ਼ਲਤਾ 90% ਰਹੇਗੀ।"
               </div>
             </div>
           </div>
 
-          <div class="space-y-3.5">
+          <div class="space-y-3">
             <div class="slide-card p-4 rounded-2xl space-y-1">
               <h4 class="font-bold text-sm text-[#0a8053]">12 Indian Languages Supported</h4>
-              <p class="text-xs text-slate-500">Hindi, Punjabi, Telugu, Tamil, Marathi, Bengali, Gujarati, Kannada, Malayalam, Odia, Urdu, English.</p>
+              <p class="text-xs text-slate-600">Hindi, Punjabi, Telugu, Tamil, Marathi, Bengali, Gujarati, Kannada, Malayalam, Odia, Urdu, English.</p>
             </div>
             <div class="slide-card p-4 rounded-2xl space-y-1">
               <h4 class="font-bold text-sm text-[#0a8053]">Zero Hallucination Grounding</h4>
-              <p class="text-xs text-slate-500">Prompt injects real-time farm coordinates, active crop stage, and Monte Carlo numbers.</p>
+              <p class="text-xs text-slate-600">Prompt injects real-time farm coordinates, active crop stage, and Monte Carlo numbers.</p>
             </div>
             <div class="slide-card p-4 rounded-2xl space-y-1">
               <h4 class="font-bold text-sm text-[#0a8053]">Floating Global Assistant</h4>
-              <p class="text-xs text-slate-500">Accessible from every dashboard view with stateful conversation memory.</p>
+              <p class="text-xs text-slate-600">Accessible across every page with stateful conversation memory and instant responses.</p>
             </div>
           </div>
+        </div>
+
+        <div class="slide-card p-3 rounded-xl bg-slate-50 text-xs text-slate-600 flex items-center justify-between">
+          <span class="font-bold text-slate-800">Try AI Assistant:</span>
+          <a href="https://harvest-iq-tan.vercel.app/" target="_blank" class="text-[#0a8053] font-bold underline">Click "Ask HarvestIQ" on Live Website ↗</a>
         </div>
       </div>
     </section>
@@ -449,101 +521,115 @@
     <!-- SLIDE 8: COMPETITIVE MATRIX & INNOVATION -->
     <!-- ================================================================= -->
     <section class="slide" data-slide="8">
-      <div class="max-w-6xl mx-auto w-full space-y-5 my-auto">
-        <div class="space-y-1">
-          <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 08 • Innovation Benchmark</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            How FarmFusion <span class="text-[#0a8053]">Outperforms Existing Tools</span>
-          </h2>
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+          <div>
+            <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 08 • Innovation Benchmark</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              How FarmFusion <span class="text-[#0a8053]">Outperforms Existing Tools</span>
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">Competitive Benchmark Matrix</span>
         </div>
 
-        <div class="slide-card rounded-3xl overflow-hidden">
+        <div class="slide-card rounded-3xl overflow-hidden my-auto">
           <table class="w-full text-left text-xs">
             <thead class="bg-slate-50 text-slate-700 uppercase text-[11px] tracking-wider border-b border-slate-200">
               <tr>
-                <th class="p-4">Feature / Capability</th>
-                <th class="p-4">Basic Weather Apps</th>
-                <th class="p-4">Govt Advisory Portals</th>
-                <th class="p-4 text-[#0a8053] font-extrabold bg-emerald-50">FarmFusion (HarvestIQ)</th>
+                <th class="p-3.5">Capability / Feature</th>
+                <th class="p-3.5">Basic Weather Apps</th>
+                <th class="p-3.5">Govt Advisory Portals</th>
+                <th class="p-3.5 text-[#0a8053] font-extrabold bg-emerald-50">FarmFusion (HarvestIQ)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-slate-600">
               <tr>
-                <td class="p-4 font-bold text-slate-900">Biophysical Yield Modeling</td>
-                <td class="p-4 text-red-500">❌ None</td>
-                <td class="p-4 text-amber-600">⚠️ Static Guidelines</td>
-                <td class="p-4 text-[#0a8053] font-bold bg-emerald-50/50">✅ FAO AquaCrop Physics</td>
+                <td class="p-3.5 font-bold text-slate-900">Biophysical Yield Modeling</td>
+                <td class="p-3.5 text-red-500">❌ None</td>
+                <td class="p-3.5 text-amber-600">⚠️ Static Guidelines</td>
+                <td class="p-3.5 text-[#0a8053] font-bold bg-emerald-50/50">✅ FAO AquaCrop Physics</td>
               </tr>
               <tr>
-                <td class="p-4 font-bold text-slate-900">Monte Carlo Downside Risk</td>
-                <td class="p-4 text-red-500">❌ None</td>
-                <td class="p-4 text-red-500">❌ None</td>
-                <td class="p-4 text-[#0a8053] font-bold bg-emerald-50/50">✅ 10k Stochastic Paths</td>
+                <td class="p-3.5 font-bold text-slate-900">Monte Carlo Downside Risk</td>
+                <td class="p-3.5 text-red-500">❌ None</td>
+                <td class="p-3.5 text-red-500">❌ None</td>
+                <td class="p-3.5 text-[#0a8053] font-bold bg-emerald-50/50">✅ 10k Stochastic Paths</td>
               </tr>
               <tr>
-                <td class="p-4 font-bold text-slate-900">Interactive What-If Simulator</td>
-                <td class="p-4 text-red-500">❌ None</td>
-                <td class="p-4 text-red-500">❌ None</td>
-                <td class="p-4 text-[#0a8053] font-bold bg-emerald-50/50">✅ Instant Real-time Test</td>
+                <td class="p-3.5 font-bold text-slate-900">Interactive What-If Simulator</td>
+                <td class="p-3.5 text-red-500">❌ None</td>
+                <td class="p-3.5 text-red-500">❌ None</td>
+                <td class="p-3.5 text-[#0a8053] font-bold bg-emerald-50/50">✅ Instant Real-time Test</td>
               </tr>
               <tr>
-                <td class="p-4 font-bold text-slate-900">Contextual Multilingual AI</td>
-                <td class="p-4 text-red-500">❌ Generic Chat</td>
-                <td class="p-4 text-amber-600">⚠️ Call Center Only</td>
-                <td class="p-4 text-[#0a8053] font-bold bg-emerald-50/50">✅ 12 Langs + Farm Memory</td>
+                <td class="p-3.5 font-bold text-slate-900">Contextual Multilingual AI</td>
+                <td class="p-3.5 text-red-500">❌ Generic Chat</td>
+                <td class="p-3.5 text-amber-600">⚠️ Call Center Only</td>
+                <td class="p-3.5 text-[#0a8053] font-bold bg-emerald-50/50">✅ 12 Langs + Farm Memory</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="slide-card p-3 rounded-xl bg-slate-50 text-xs text-slate-600 flex items-center justify-between">
+          <span class="font-bold text-slate-800">Competitive Edge:</span>
+          <span>Only platform combining Soil-Physics, Value-at-Risk calculations, and Multilingual LLM in a single dashboard.</span>
         </div>
       </div>
     </section>
 
     <!-- ================================================================= -->
-    <!-- SLIDE 9: DEPLOYMENT & LIVE INFRASTRUCTURE -->
+    <!-- SLIDE 9: DEPLOYMENT & LIVE PRODUCTION URLS -->
     <!-- ================================================================= -->
     <section class="slide" data-slide="9">
-      <div class="max-w-6xl mx-auto w-full space-y-5 my-auto">
-        <div class="space-y-1">
-          <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 09 • Live Deployment</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
-            Production <span class="text-[#0a8053]">Cloud Architecture &amp; Live URLs</span>
-          </h2>
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
+          <div>
+            <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 09 • Live Deployment</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              Production <span class="text-[#0a8053]">Cloud Architecture &amp; Live URLs</span>
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">100% Live &amp; Verified</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="slide-card p-5 rounded-2xl border-t-4 border-t-emerald-500 space-y-2">
-            <span class="text-xs text-slate-400 uppercase font-bold">Frontend Host</span>
-            <h4 class="font-bold text-lg text-slate-900">Vercel Edge</h4>
-            <p class="text-xs text-slate-500">Next.js 14 App Router with Tailwind CSS &amp; TypeScript</p>
-            <div class="text-xs text-[#0a8053] font-bold">Status: Live (HTTP 200)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-auto">
+          <div class="slide-card p-4 rounded-2xl border-t-4 border-t-emerald-500 space-y-1.5">
+            <span class="text-[10px] text-slate-400 uppercase font-bold">Frontend Host</span>
+            <h4 class="font-bold text-base text-slate-900">Vercel Edge</h4>
+            <p class="text-xs text-slate-600">Next.js 14 App Router, Tailwind CSS &amp; TypeScript</p>
+            <div class="text-xs text-[#0a8053] font-bold">
+              🌐 <a href="https://harvest-iq-tan.vercel.app/" target="_blank" class="underline">harvest-iq-tan.vercel.app</a>
+            </div>
           </div>
 
-          <div class="slide-card p-5 rounded-2xl border-t-4 border-t-teal-500 space-y-2">
-            <span class="text-xs text-slate-400 uppercase font-bold">Backend Engine</span>
-            <h4 class="font-bold text-lg text-slate-900">Render Cloud</h4>
-            <p class="text-xs text-slate-500">FastAPI with Uvicorn, Python 3.11.9, AquaCrop &amp; XGBoost</p>
-            <div class="text-xs text-teal-700 font-bold">Status: Live &amp; Monitored</div>
+          <div class="slide-card p-4 rounded-2xl border-t-4 border-t-teal-500 space-y-1.5">
+            <span class="text-[10px] text-slate-400 uppercase font-bold">Backend Engine</span>
+            <h4 class="font-bold text-base text-slate-900">Render Cloud</h4>
+            <p class="text-xs text-slate-600">FastAPI, Python 3.11.9, AquaCrop &amp; XGBoost</p>
+            <div class="text-xs text-teal-700 font-bold">
+              ⚡ <a href="https://harvestiq-8x2i.onrender.com" target="_blank" class="underline">harvestiq-8x2i.onrender.com</a>
+            </div>
           </div>
 
-          <div class="slide-card p-5 rounded-2xl border-t-4 border-t-amber-500 space-y-2">
-            <span class="text-xs text-slate-400 uppercase font-bold">Authentication</span>
-            <h4 class="font-bold text-lg text-slate-900">Firebase OAuth</h4>
-            <p class="text-xs text-slate-500">Google One-Tap Sign-In + Email Authentication</p>
+          <div class="slide-card p-4 rounded-2xl border-t-4 border-t-amber-500 space-y-1.5">
+            <span class="text-[10px] text-slate-400 uppercase font-bold">Authentication</span>
+            <h4 class="font-bold text-base text-slate-900">Firebase OAuth</h4>
+            <p class="text-xs text-slate-600">Google One-Tap Sign-In + Email Auth</p>
             <div class="text-xs text-amber-700 font-bold">Project: harvestiq-f9486</div>
           </div>
 
-          <div class="slide-card p-5 rounded-2xl border-t-4 border-t-sky-500 space-y-2">
-            <span class="text-xs text-slate-400 uppercase font-bold">Database</span>
-            <h4 class="font-bold text-lg text-slate-900">MongoDB Atlas</h4>
-            <p class="text-xs text-slate-500">Farmer Profiles, Notifications &amp; Simulation History</p>
+          <div class="slide-card p-4 rounded-2xl border-t-4 border-t-sky-500 space-y-1.5">
+            <span class="text-[10px] text-slate-400 uppercase font-bold">Database</span>
+            <h4 class="font-bold text-base text-slate-900">MongoDB Atlas</h4>
+            <p class="text-xs text-slate-600">Profiles, Notifications &amp; Simulation History</p>
             <div class="text-xs text-sky-700 font-bold">Status: Connected</div>
           </div>
         </div>
 
-        <div class="slide-card p-4 rounded-2xl text-center border border-emerald-300 bg-emerald-50/50">
-          <p class="text-sm font-mono text-[#065f46]">
-            🔗 GitHub: <a href="https://github.com/Nikhilsai-9/HarvestIQ" target="_blank" class="underline font-bold hover:text-emerald-800">github.com/Nikhilsai-9/HarvestIQ</a>
-          </p>
+        <div class="slide-card p-3 rounded-2xl text-center border border-emerald-300 bg-emerald-50/50 flex items-center justify-between text-xs">
+          <span class="font-mono text-[#065f46]">🔗 GitHub: <a href="https://github.com/Nikhilsai-9/HarvestIQ" target="_blank" class="underline font-bold">github.com/Nikhilsai-9/HarvestIQ</a></span>
+          <span class="font-bold text-[#0a8053]">🚀 Live Production Demo Ready</span>
         </div>
       </div>
     </section>
@@ -552,46 +638,51 @@
     <!-- SLIDE 10: CONCLUSION & FUTURE ROADMAP -->
     <!-- ================================================================= -->
     <section class="slide" data-slide="10">
-      <div class="max-w-6xl mx-auto w-full my-auto text-center space-y-6">
-        <div class="flex items-center justify-center gap-6 mb-2">
-          <img src="kare-logo.png" alt="KARE Emblem" class="h-12 w-auto object-contain drop-shadow-sm" />
-          <img src="farmfusion-logo.png" alt="FarmFusion" class="h-12 w-auto object-contain border border-slate-200 rounded-xl px-4 py-1 bg-white shadow-xs" />
-          <img src="kare-code-logo.png" alt="KARE Code" class="h-12 w-auto object-contain rounded-full drop-shadow-sm" />
+      <div class="max-w-7xl mx-auto w-full h-full flex flex-col justify-between py-1 text-center">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2 text-left">
+          <div>
+            <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 10 • Conclusion</span>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+              Thank You &amp; <span class="text-[#0a8053]">Questions</span>
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400">Future Roadmap &amp; Q&amp;A</span>
         </div>
 
-        <div class="space-y-2">
-          <span class="text-xs font-bold text-[#0a8053] tracking-widest uppercase">Slide 10 • Conclusion</span>
-          <h2 class="font-display font-black text-4xl sm:text-5xl text-slate-900 tracking-tight">
-            Thank You &amp; <span class="text-[#0a8053]">Questions</span>
-          </h2>
-          <p class="text-base text-slate-600 max-w-2xl mx-auto">
-            FarmFusion bridges the gap between complex agronomic physics and actionable farming prosperity.
+        <div class="my-auto space-y-4">
+          <div class="flex items-center justify-center gap-6">
+            <img src="kare-logo.png" alt="KARE" class="h-12 w-auto object-contain" />
+            <img src="farmfusion-logo.png" alt="FarmFusion" class="h-12 w-auto object-contain border border-slate-200 rounded-xl px-3 py-1 bg-white shadow-xs" />
+            <img src="kare-code-logo.png" alt="KARE Code" class="h-12 w-auto object-contain rounded-full" />
+          </div>
+
+          <p class="text-base font-bold text-slate-700 max-w-2xl mx-auto">
+            FarmFusion bridges the gap between complex agronomic physics and actionable smallholder prosperity.
           </p>
+
+          <!-- Roadmap Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-5xl mx-auto text-left">
+            <div class="slide-card p-4 rounded-2xl">
+              <span class="text-[10px] font-extrabold text-[#0a8053] uppercase">Roadmap Phase 1</span>
+              <h4 class="font-bold text-slate-900 text-sm mt-1">Satellite NDVI Integration</h4>
+              <p class="text-xs text-slate-500 mt-1">Sentinel-2 10m multispectral vegetation health indexing.</p>
+            </div>
+            <div class="slide-card p-4 rounded-2xl">
+              <span class="text-[10px] font-extrabold text-[#0a8053] uppercase">Roadmap Phase 2</span>
+              <h4 class="font-bold text-slate-900 text-sm mt-1">IoT Soil Moisture Probes</h4>
+              <p class="text-xs text-slate-500 mt-1">Real-time volumetric water content telemetry.</p>
+            </div>
+            <div class="slide-card p-4 rounded-2xl">
+              <span class="text-[10px] font-extrabold text-[#0a8053] uppercase">Roadmap Phase 3</span>
+              <h4 class="font-bold text-slate-900 text-sm mt-1">FPO Enterprise Portal</h4>
+              <p class="text-xs text-slate-500 mt-1">Multi-tenant district level risk aggregation.</p>
+            </div>
+          </div>
         </div>
 
-        <!-- Roadmap Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto pt-2 text-left">
-          <div class="slide-card p-5 rounded-2xl">
-            <span class="text-[11px] font-bold text-[#0a8053] uppercase">Roadmap Phase 1</span>
-            <h4 class="font-bold text-slate-900 text-sm mt-1">Satellite NDVI Integration</h4>
-            <p class="text-xs text-slate-500 mt-1">Sentinel-2 10m multispectral vegetation health indexing.</p>
-          </div>
-          <div class="slide-card p-5 rounded-2xl">
-            <span class="text-[11px] font-bold text-[#0a8053] uppercase">Roadmap Phase 2</span>
-            <h4 class="font-bold text-slate-900 text-sm mt-1">IoT Soil Probes</h4>
-            <p class="text-xs text-slate-500 mt-1">Real-time volumetric water content telemetry.</p>
-          </div>
-          <div class="slide-card p-5 rounded-2xl">
-            <span class="text-[11px] font-bold text-[#0a8053] uppercase">Roadmap Phase 3</span>
-            <h4 class="font-bold text-slate-900 text-sm mt-1">FPO Enterprise Portal</h4>
-            <p class="text-xs text-slate-500 mt-1">Multi-tenant district level risk aggregation.</p>
-          </div>
-        </div>
-
-        <div class="pt-3">
-          <p class="text-xs text-slate-500">
-            Kalasalingam Academy of Research and Education • KARE Code Club • Department of CSE
-          </p>
+        <div class="slide-card p-3 rounded-xl bg-slate-50 flex items-center justify-between text-xs text-slate-600">
+          <span class="font-bold text-slate-800">Kalasalingam Academy of Research and Education • Dept of CSE</span>
+          <a href="https://harvest-iq-tan.vercel.app/" target="_blank" class="text-[#0a8053] font-bold underline">https://harvest-iq-tan.vercel.app/</a>
         </div>
       </div>
     </section>
@@ -599,7 +690,7 @@
   </main>
 
   <!-- Bottom Navigation Bar -->
-  <footer class="fixed bottom-0 left-0 right-0 z-50 px-8 py-3.5 flex items-center justify-between border-t border-slate-200/80 bg-white/90 backdrop-blur-md shadow-2xs">
+  <footer class="fixed bottom-0 left-0 right-0 z-50 px-8 py-3 flex items-center justify-between border-t border-slate-200/80 bg-white/95 backdrop-blur-md shadow-2xs">
     <div class="flex items-center gap-2 text-xs text-slate-500">
       <span>Use <kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 font-mono">←</kbd> <kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 font-mono">→</kbd> or Click Next</span>
     </div>
@@ -636,11 +727,9 @@
         }
       });
 
-      // Update indicator
       document.getElementById('slideIndicator').textContent = 
         `SLIDE ${currentSlide.toString().padStart(2, '0')} / ${totalSlides.toString().padStart(2, '0')}`;
 
-      // Update dots
       const dots = document.querySelectorAll('.slide-dot');
       dots.forEach((d, i) => {
         if (i + 1 === currentSlide) {
@@ -650,7 +739,6 @@
         }
       });
 
-      // Render charts if on corresponding slides
       if (currentSlide === 5) {
         setTimeout(initYieldChart, 150);
       }
@@ -678,7 +766,6 @@
       updateSlides();
     }
 
-    // Keyboard navigation
     document.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
         nextSlide();
@@ -699,7 +786,6 @@
       }
     }
 
-    // Initialize Progress Dots
     const dotsContainer = document.getElementById('dotsContainer');
     for (let i = 1; i <= totalSlides; i++) {
       const dot = document.createElement('div');
@@ -708,7 +794,6 @@
       dotsContainer.appendChild(dot);
     }
 
-    // Chart Initializations
     function initYieldChart() {
       const ctx = document.getElementById('yieldChart');
       if (!ctx) return;
@@ -717,19 +802,19 @@
       yieldChartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: ['Loamy', 'Clay', 'Sandy', 'Black Cotton', 'Alluvial', 'Red Soil'],
+          labels: ['Loamy Soil', 'Clay Soil', 'Sandy Loam', 'Black Cotton', 'Alluvial', 'Red Soil'],
           datasets: [
             {
               label: 'Conventional Flood Yield (qt/ha)',
               data: [42.8, 39.5, 31.2, 44.0, 45.2, 33.8],
               backgroundColor: 'rgba(239, 68, 68, 0.75)',
-              borderRadius: 8,
+              borderRadius: 6,
             },
             {
               label: 'FarmFusion Drip + Precision Fert (qt/ha)',
               data: [48.4, 46.2, 41.0, 49.8, 51.5, 42.1],
               backgroundColor: '#0a8053',
-              borderRadius: 8,
+              borderRadius: 6,
             }
           ]
         },
@@ -743,11 +828,11 @@
           },
           scales: {
             x: {
-              ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 11 } },
+              ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 10 } },
               grid: { color: 'rgba(0,0,0,0.04)' }
             },
             y: {
-              ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 11 } },
+              ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 10 } },
               grid: { color: 'rgba(0,0,0,0.04)' }
             }
           }
@@ -767,7 +852,7 @@
           labels: labels,
           datasets: [
             {
-              label: 'Conventional Flood Profit Distribution',
+              label: 'Conventional Flood Profit Curve',
               data: [15, 25, 45, 75, 40, 20, 5, 1],
               borderColor: '#ef4444',
               backgroundColor: 'rgba(239, 68, 68, 0.12)',
@@ -776,7 +861,7 @@
               borderWidth: 2.5,
             },
             {
-              label: 'FarmFusion Precision Profit Distribution',
+              label: 'FarmFusion Precision Profit Curve',
               data: [0, 2, 10, 30, 85, 95, 45, 15],
               borderColor: '#0a8053',
               backgroundColor: 'rgba(16, 185, 129, 0.18)',
@@ -796,11 +881,11 @@
           },
           scales: {
             x: {
-              ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 11 } },
+              ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 10 } },
               grid: { color: 'rgba(0,0,0,0.04)' }
             },
             y: {
-              ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 11 } },
+              ticks: { color: '#64748b', font: { family: 'Plus Jakarta Sans', size: 10 } },
               grid: { color: 'rgba(0,0,0,0.04)' }
             }
           }
@@ -808,7 +893,6 @@
       });
     }
 
-    // Initial run
     updateSlides();
   </script>
 </body>
