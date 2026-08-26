@@ -112,17 +112,19 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-white font-sans">
-      {/* LEFT 48%: Agricultural Visual & Brand Identity */}
-      <div className="hidden lg:flex lg:w-[48%] relative bg-[#092317] p-12 lg:p-16 flex-col justify-between overflow-hidden">
-        {/* Background Image */}
+    <div className="min-h-screen flex flex-col lg:flex-row bg-white font-sans selection:bg-emerald-500 selection:text-white">
+      {/* LEFT 48%: Atmospheric Agricultural Hero Visual & Brand Identity */}
+      <div className="hidden lg:flex lg:w-[48%] relative bg-[#06180e] p-12 lg:p-16 flex-col justify-between overflow-hidden">
+        {/* Background Image: Atmospheric Farmer in Wheat Field */}
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-45 mix-blend-luminosity"
+          className="absolute inset-0 bg-cover bg-center z-0 scale-100 transition-transform duration-700"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80')`,
+            backgroundImage: `url('/auth-farmer-bg.jpg')`,
+            backgroundPosition: "center 25%",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#05170e] via-[#092317]/85 to-[#092317]/60" />
+        {/* Cinematic Gradient: Soft mist visible at top, deep emerald vignette at bottom */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#04140b] via-[#051a0f]/65 to-[#051a0f]/25 z-10" />
 
         {/* Top Brand Logo */}
         <div className="relative z-20">
@@ -136,11 +138,11 @@ export default function AuthPage() {
             <span>Decision Intelligence for Indian Agriculture</span>
           </div>
 
-          <h2 className="font-extrabold text-4xl sm:text-5xl text-white tracking-tight leading-[1.15]">
+          <h2 className="font-extrabold text-4xl sm:text-5xl text-white tracking-tight leading-[1.15] drop-shadow-sm">
             Smarter decisions.<br />Stronger farms.
           </h2>
 
-          <p className="text-emerald-100/80 text-sm leading-relaxed max-w-md">
+          <p className="text-emerald-100/90 text-sm leading-relaxed max-w-md drop-shadow-xs">
             HarvestIQ helps farmers understand risk, compare candidate strategies, optimize water and fertilizer, and plan each season with confidence.
           </p>
 
@@ -157,12 +159,12 @@ export default function AuthPage() {
         </div>
 
         {/* Bottom Footer Note */}
-        <div className="relative z-20 text-xs text-emerald-300/60">
+        <div className="relative z-20 text-xs text-emerald-300/70">
           © 2026 HarvestIQ Platform. All rights reserved.
         </div>
       </div>
 
-      {/* RIGHT 52%: Authentication Interface */}
+      {/* RIGHT 52%: Authentication Form */}
       <div className="flex-1 flex flex-col justify-center py-12 px-6 sm:px-12 lg:px-20 xl:px-28 bg-white">
         <div className="w-full max-w-md mx-auto space-y-7">
           {/* Header */}
