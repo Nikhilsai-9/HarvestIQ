@@ -1,5 +1,11 @@
 """Verification script for HarvestIQ backend logic and endpoints."""
+import os
+import sys
 import asyncio
+
+# Ensure parent directory is in sys.path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from backend.data.market_data import get_crop_list
 from backend.data.weather_api import geocode_location, fetch_historical_weather
 from backend.ml.yield_model import predict_yield, get_shap_explanation
